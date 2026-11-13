@@ -2,7 +2,34 @@
 
 **Updated:** 2026-11-13
 **Runs:** `run_3b360b8d9c35` (directional alpha — closed: GATE-1 ✅, GATE-2 ✅, GATE-3 ❌) · `run_a144a57d51a4` (delta-neutral — **closed by owner 2026-11-13**: GATE-1′ ✅ `approve`, D1 ✅, GATE-3′ ❌ `stop_before_engine`, owner resolution **`stop-per-preregistration`**)
-**Commits:** none (standing directive: never commit/push without explicit approval)
+**Commits:** `989b29a` — single root commit, 2026-11-13 (118 files, 48,716 insertions). No remote
+configured; nothing pushed. Standing directive still applies: no push without explicit approval.
+
+---
+
+## PROJECT CLOSED — trading R&D stopped (owner decision, 2026-11-13)
+
+> **"C. Stop trading R&D. Keep the repo as a research base and move on."**
+
+Recorded in [`docs/decisions/ADR-003-close-trading-rnd.md`](../docs/decisions/ADR-003-close-trading-rnd.md).
+This supersedes the "open items carried forward" framing below: those items are **closed, not
+queued**. Nothing here is awaiting a next step.
+
+| | State at closure |
+|---|---|
+| Directional program | closed at GATE-3 FAIL (0 of 6 candidates pass) |
+| Carry program | closed at GATE-3′ FAIL (`stop-per-preregistration`, owner honoured the stop) |
+| Engine / D2 / D3 | never built, permanently undispatched |
+| Exchange keys / testnet / orders | never created; still `HYPOTHESIS` |
+| Sealed test slice `2025-07-01..2026-10-01` | never read; stays sealed |
+| Repo | retained as a research base at commit `989b29a` |
+| Orca | `run_a144a57d51a4` closed, `task_79f0041bf27d` completed, no new dispatch |
+
+The repository is frozen by default. Factual corrections to the record remain allowed. Resuming
+research requires a new explicit owner decision and a new dated pre-registration that discloses
+what was already observed — ADR-003 does not pre-authorise it.
+
+The sections below are the historical record, preserved as written when each phase closed.
 
 ---
 

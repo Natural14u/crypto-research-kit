@@ -3,8 +3,9 @@
 **Status:** **ACCEPTED** (GATE-1′ `gate_e8895f056890` → `approve`, 2026-11-10).
 **Scope unchanged; build status:** GATE-3′ resolved **FAIL** (`stop_before_engine`, 2026-11-13) —
 see `analysis/gate3prime-feasibility.md`. The engine in §"layout" is **not** built. Supersedes
-ADR-001 §2 **only for the delta-neutral funding/basis family**. ADR-001 remains in force for
-directional strategy research.
+ADR-001 §2 **only for the delta-neutral funding/basis family**. ADR-001 remains the design record
+for directional strategy research. **Both families are now closed for all trading work by
+[ADR-003](ADR-003-close-trading-rnd.md)** (owner decision, 2026-11-13).
 **Date:** 2026-11-10
 **Evidence:** `analysis/funding-arb-fit-assessment.md` (all measurements),
 `analysis/premise-reassessment.md` (why the directional premise was paused),

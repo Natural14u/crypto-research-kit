@@ -1,6 +1,8 @@
 # ADR-001 — Trading stack selection
 
 **Status:** **ACCEPTED** — GATE-1 approved by project owner (2026-10-22, gate `gate_3ab098a074dc`)
+**Closed:** 2026-11-13 by [ADR-003](ADR-003-close-trading-rnd.md) — trading R&D stopped; this ADR
+is retained as the design record for the stack, not as authority to build it.
 **Date:** 2026-10-22
 **Deciders:** project owner (human), coordinator
 

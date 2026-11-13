@@ -4,8 +4,11 @@ This repository is a **research record, not a trading system**. It contains the 
 point-in-time split guard, backtest harness, two pre-registered gates, and the measurements that
 killed two trading premises. No engine code, no live keys, no orders.
 
-**Status (2026-11-13): both research programs are closed at a failed gate. Nothing is deployed.**
-Read this page before starting anything new.
+**Status (2026-11-13): trading R&D is stopped.** Both research programs closed at a failed
+pre-registered gate, and the owner has closed the project: this repository is retained as a
+**research base**, not an active workspace
+([ADR-003](docs/decisions/ADR-003-close-trading-rnd.md)). Nothing is deployed.
+Read this page before touching anything.
 
 ---
 
@@ -153,6 +156,8 @@ Canonical state: [`analysis/STATUS.md`](analysis/STATUS.md). Architecture:
 
 Do **not**, without a new explicit decision:
 
+- reopen trading R&D — the project is closed (ADR-003); resuming needs a new owner decision *and*
+  a new dated pre-registration;
 - build `engine/`, install freqtrade/ccxt, or dispatch D2/D3;
 - enable `openrouter` or `omniroute` (disabled until funded);
 - probe Bybit testnet or create API keys (still `HYPOTHESIS`);
@@ -160,5 +165,5 @@ Do **not**, without a new explicit decision:
 - run another 1h directional sweep — that measurement is done;
 - commit or push (standing directive: explicit approval required).
 
-If research resumes, the question to answer is **"which structure clears the cost hurdle at
-realistic turnover?"**, not "which indicator works?".
+The record is closed as of commit `989b29a`. Corrections to factual errors are still allowed;
+new research is not.

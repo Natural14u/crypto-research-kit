@@ -1,0 +1,410 @@
+{
+  "meta": {
+    "schema_version": 2,
+    "generated_at_utc": "2026-10-30T08:34:45.858531+00:00",
+    "command": "python3 -m src.backtest.cli --registry v2 --out-prefix phase4b --report-name analysis/phase4b-v2-evaluation.md"
+  },
+  "analysis": {
+    "regimes_oos": {
+      "window": {
+        "start": "2024-01-01T00:00:00+00:00",
+        "end": "2025-07-01T00:00:00+00:00"
+      },
+      "per_symbol": {
+        "BTCUSDT": {
+          "method": "Wilder ADX(14): trending >=25, range-bound <=20, else transition",
+          "period": 14,
+          "trend_threshold": 25.0,
+          "range_threshold": 20.0,
+          "min_share": 0.1,
+          "bars": 13114,
+          "trending_bars": 6578,
+          "range_bars": 4197,
+          "transition_bars": 2339,
+          "trending_frac": 0.5016013420771694,
+          "range_frac": 0.3200396522800061,
+          "transition_frac": 0.17835900564282448,
+          "adx_median": 25.046074004175267,
+          "adx_p10": 13.79535761788272,
+          "adx_p90": 43.53259560483275,
+          "realised_vol_annualised_median": null,
+          "regimes_ok": true,
+          "reason": "both trending and range-bound regimes cover >= 10% of valid OOS bars"
+        },
+        "ETHUSDT": {
+          "method": "Wilder ADX(14): trending >=25, range-bound <=20, else transition",
+          "period": 14,
+          "trend_threshold": 25.0,
+          "range_threshold": 20.0,
+          "min_share": 0.1,
+          "bars": 13114,
+          "trending_bars": 6326,
+          "range_bars": 4202,
+          "transition_bars": 2586,
+          "trending_frac": 0.4823852371511362,
+          "range_frac": 0.32042092420314167,
+          "transition_frac": 0.19719383864572212,
+          "adx_median": 24.517163050122306,
+          "adx_p10": 14.552584579180081,
+          "adx_p90": 45.399688867850436,
+          "realised_vol_annualised_median": null,
+          "regimes_ok": true,
+          "reason": "both trending and range-bound regimes cover >= 10% of valid OOS bars"
+        }
+      },
+      "regimes_ok": true
+    },
+    "guard": {
+      "sealed_slice_guard_passed": true,
+      "test_slice_read": false,
+      "test_window": {
+        "start": "2025-07-01T00:00:00+00:00",
+        "end": "2026-10-01T00:00:00+00:00"
+      }
+    }
+  },
+  "candidates": {
+    "regime-switch": [
+      {
+        "shortcut": "lookahead",
+        "tested_how": "truncated all bars after the cutoff and compared every signal up to the cutoff (bar 17991); repeated on a wrapped copy that uses the next bar's clean target",
+        "result": "clean",
+        "evidence": {
+          "result": "clean",
+          "clean_candidate": {
+            "cutoff": 17991,
+            "target_mismatches": 0,
+            "first_target_mismatch_bar": null,
+            "family_mismatches": {
+              "regime_classifier_long": 0,
+              "regime_classifier_short": 0,
+              "trend_signal_long": 0,
+              "trend_signal_short": 0,
+              "reversion_signal_long": 0,
+              "reversion_signal_short": 0,
+              "momentum_long": 0,
+              "momentum_short": 0
+            },
+            "past_equal": true
+          },
+          "injected_candidate": {
+            "cutoff": 17991,
+            "target_mismatches": 1,
+            "first_target_mismatch_bar": 17991,
+            "family_mismatches": {
+              "regime_classifier_long": 1,
+              "regime_classifier_short": 1,
+              "trend_signal_long": 1,
+              "trend_signal_short": 0,
+              "reversion_signal_long": 0,
+              "reversion_signal_short": 0,
+              "momentum_long": 1,
+              "momentum_short": 0
+            },
+            "past_equal": false
+          },
+          "injection_caught": true,
+          "tested_how": "truncated all bars after the cutoff and compared every signal up to the cutoff (bar 17991); repeated on a wrapped copy that uses the next bar's clean target"
+        }
+      },
+      {
+        "shortcut": "survivorship bias",
+        "tested_how": "evaluated the complete fixed stored universe for the slice (BTCUSDT, ETHUSDT); coverage is recorded below. No delisted-pair history exists in this dataset, so a true delisting test is outside the data's scope.",
+        "result": "clean",
+        "evidence": {
+          "result": "clean",
+          "tested_how": "evaluated the complete fixed stored universe for the slice (BTCUSDT, ETHUSDT); coverage is recorded below. No delisted-pair history exists in this dataset, so a true delisting test is outside the data's scope.",
+          "coverage": {
+            "BTCUSDT": {
+              "bars": 35784,
+              "first_open_time_ms": 1622505600000,
+              "last_open_time_ms": 1751324400000
+            },
+            "ETHUSDT": {
+              "bars": 35784,
+              "first_open_time_ms": 1622505600000,
+              "last_open_time_ms": 1751324400000
+            }
+          }
+        }
+      },
+      {
+        "shortcut": "funding omission on perps",
+        "tested_how": "ran identical signals on the full train+validation series with charge_funding=True vs False; a non-zero equity difference is evidence that historical funding is actually charged",
+        "result": "clean",
+        "evidence": {
+          "result": "clean",
+          "default_charge_funding": true,
+          "tested_how": "ran identical signals on the full train+validation series with charge_funding=True vs False; a non-zero equity difference is evidence that historical funding is actually charged",
+          "per_symbol": {
+            "BTCUSDT": {
+              "final_equity_funding_on": 0.41804642735292635,
+              "final_equity_funding_off": 0.41878649064441786,
+              "difference": -0.0007400632914915106,
+              "funding_paid": 0.0017676700000000003,
+              "trades": 574
+            },
+            "ETHUSDT": {
+              "final_equity_funding_on": 0.35486947742765756,
+              "final_equity_funding_off": 0.35544904156517365,
+              "difference": -0.0005795641375160865,
+              "funding_paid": 0.0016298499999999993,
+              "trades": 568
+            }
+          }
+        }
+      },
+      {
+        "shortcut": "single-pair concentration",
+        "tested_how": "reported real per-symbol OOS trade and gross-PnL shares; flag if any pair has <20% of trades, zero trades, or >80% of gross PnL",
+        "result": "clean",
+        "evidence": {
+          "result": "clean",
+          "tested_how": "reported real per-symbol OOS trade and gross-PnL shares; flag if any pair has <20% of trades, zero trades, or >80% of gross PnL",
+          "shares": {
+            "BTCUSDT": {
+              "trades": 246,
+              "trades_share": 0.5189873417721519,
+              "gross_share": 0.42181321399945215,
+              "net_return": -0.3888080772449868
+            },
+            "ETHUSDT": {
+              "trades": 228,
+              "trades_share": 0.4810126582278481,
+              "gross_share": 0.5781867860005478,
+              "net_return": -0.27344460342762356
+            }
+          }
+        }
+      }
+    ],
+    "asym-trend": [
+      {
+        "shortcut": "lookahead",
+        "tested_how": "truncated all bars after the cutoff and compared every signal up to the cutoff (bar 17991); repeated on a wrapped copy that uses the next bar's clean target",
+        "result": "clean",
+        "evidence": {
+          "result": "clean",
+          "clean_candidate": {
+            "cutoff": 17991,
+            "target_mismatches": 0,
+            "first_target_mismatch_bar": null,
+            "family_mismatches": {
+              "structure_long": 0,
+              "structure_short": 0,
+              "alignment_long": 0,
+              "alignment_short": 0,
+              "momentum_long": 0,
+              "momentum_short": 0,
+              "vol_filter_long": 0,
+              "vol_filter_short": 0
+            },
+            "past_equal": true
+          },
+          "injected_candidate": {
+            "cutoff": 17991,
+            "target_mismatches": 1,
+            "first_target_mismatch_bar": 17991,
+            "family_mismatches": {
+              "structure_long": 1,
+              "structure_short": 0,
+              "alignment_long": 1,
+              "alignment_short": 0,
+              "momentum_long": 1,
+              "momentum_short": 0,
+              "vol_filter_long": 1,
+              "vol_filter_short": 1
+            },
+            "past_equal": false
+          },
+          "injection_caught": true,
+          "tested_how": "truncated all bars after the cutoff and compared every signal up to the cutoff (bar 17991); repeated on a wrapped copy that uses the next bar's clean target"
+        }
+      },
+      {
+        "shortcut": "survivorship bias",
+        "tested_how": "evaluated the complete fixed stored universe for the slice (BTCUSDT, ETHUSDT); coverage is recorded below. No delisted-pair history exists in this dataset, so a true delisting test is outside the data's scope.",
+        "result": "clean",
+        "evidence": {
+          "result": "clean",
+          "tested_how": "evaluated the complete fixed stored universe for the slice (BTCUSDT, ETHUSDT); coverage is recorded below. No delisted-pair history exists in this dataset, so a true delisting test is outside the data's scope.",
+          "coverage": {
+            "BTCUSDT": {
+              "bars": 35784,
+              "first_open_time_ms": 1622505600000,
+              "last_open_time_ms": 1751324400000
+            },
+            "ETHUSDT": {
+              "bars": 35784,
+              "first_open_time_ms": 1622505600000,
+              "last_open_time_ms": 1751324400000
+            }
+          }
+        }
+      },
+      {
+        "shortcut": "funding omission on perps",
+        "tested_how": "ran identical signals on the full train+validation series with charge_funding=True vs False; a non-zero equity difference is evidence that historical funding is actually charged",
+        "result": "clean",
+        "evidence": {
+          "result": "clean",
+          "default_charge_funding": true,
+          "tested_how": "ran identical signals on the full train+validation series with charge_funding=True vs False; a non-zero equity difference is evidence that historical funding is actually charged",
+          "per_symbol": {
+            "BTCUSDT": {
+              "final_equity_funding_on": 1.062903897578304,
+              "final_equity_funding_off": 1.077487197541464,
+              "difference": -0.01458329996315988,
+              "funding_paid": 0.013611799999999986,
+              "trades": 239
+            },
+            "ETHUSDT": {
+              "final_equity_funding_on": 0.41339994742845865,
+              "final_equity_funding_off": 0.42721872086512785,
+              "difference": -0.013818773436669207,
+              "funding_paid": 0.03286880000000001,
+              "trades": 295
+            }
+          }
+        }
+      },
+      {
+        "shortcut": "single-pair concentration",
+        "tested_how": "reported real per-symbol OOS trade and gross-PnL shares; flag if any pair has <20% of trades, zero trades, or >80% of gross PnL",
+        "result": "clean",
+        "evidence": {
+          "result": "clean",
+          "tested_how": "reported real per-symbol OOS trade and gross-PnL shares; flag if any pair has <20% of trades, zero trades, or >80% of gross PnL",
+          "shares": {
+            "BTCUSDT": {
+              "trades": 93,
+              "trades_share": 0.4603960396039604,
+              "gross_share": 0.3994184834209698,
+              "net_return": -0.08190055626727066
+            },
+            "ETHUSDT": {
+              "trades": 109,
+              "trades_share": 0.5396039603960396,
+              "gross_share": 0.6005815165790301,
+              "net_return": 0.020989225027304048
+            }
+          }
+        }
+      }
+    ],
+    "funding-fade": [
+      {
+        "shortcut": "lookahead",
+        "tested_how": "truncated all bars after the cutoff and compared every signal up to the cutoff (bar 21203); repeated on a wrapped copy that uses the next bar's clean target",
+        "result": "clean",
+        "evidence": {
+          "result": "clean",
+          "clean_candidate": {
+            "cutoff": 21203,
+            "target_mismatches": 0,
+            "first_target_mismatch_bar": null,
+            "family_mismatches": {
+              "funding_signal_long": 0,
+              "funding_signal_short": 0,
+              "mean_reversion_long": 0,
+              "mean_reversion_short": 0,
+              "regime_filter_long": 0,
+              "regime_filter_short": 0,
+              "momentum_filter_long": 0,
+              "momentum_filter_short": 0
+            },
+            "past_equal": true
+          },
+          "injected_candidate": {
+            "cutoff": 21203,
+            "target_mismatches": 1,
+            "first_target_mismatch_bar": 21203,
+            "family_mismatches": {
+              "funding_signal_long": 0,
+              "funding_signal_short": 1,
+              "mean_reversion_long": 0,
+              "mean_reversion_short": 1,
+              "regime_filter_long": 1,
+              "regime_filter_short": 1,
+              "momentum_filter_long": 1,
+              "momentum_filter_short": 1
+            },
+            "past_equal": false
+          },
+          "injection_caught": true,
+          "tested_how": "truncated all bars after the cutoff and compared every signal up to the cutoff (bar 21203); repeated on a wrapped copy that uses the next bar's clean target"
+        }
+      },
+      {
+        "shortcut": "survivorship bias",
+        "tested_how": "evaluated the complete fixed stored universe for the slice (BTCUSDT, ETHUSDT); coverage is recorded below. No delisted-pair history exists in this dataset, so a true delisting test is outside the data's scope.",
+        "result": "clean",
+        "evidence": {
+          "result": "clean",
+          "tested_how": "evaluated the complete fixed stored universe for the slice (BTCUSDT, ETHUSDT); coverage is recorded below. No delisted-pair history exists in this dataset, so a true delisting test is outside the data's scope.",
+          "coverage": {
+            "BTCUSDT": {
+              "bars": 35784,
+              "first_open_time_ms": 1622505600000,
+              "last_open_time_ms": 1751324400000
+            },
+            "ETHUSDT": {
+              "bars": 35784,
+              "first_open_time_ms": 1622505600000,
+              "last_open_time_ms": 1751324400000
+            }
+          }
+        }
+      },
+      {
+        "shortcut": "funding omission on perps",
+        "tested_how": "ran identical signals on the full train+validation series with charge_funding=True vs False; a non-zero equity difference is evidence that historical funding is actually charged",
+        "result": "clean",
+        "evidence": {
+          "result": "clean",
+          "default_charge_funding": true,
+          "tested_how": "ran identical signals on the full train+validation series with charge_funding=True vs False; a non-zero equity difference is evidence that historical funding is actually charged",
+          "per_symbol": {
+            "BTCUSDT": {
+              "final_equity_funding_on": 0.95694318443879,
+              "final_equity_funding_off": 0.9451538803494564,
+              "difference": 0.011789304089333652,
+              "funding_paid": -0.012399590000000002,
+              "trades": 26
+            },
+            "ETHUSDT": {
+              "final_equity_funding_on": 0.8976777849949196,
+              "final_equity_funding_off": 0.8893298966221116,
+              "difference": 0.008347888372807977,
+              "funding_paid": -0.0093448,
+              "trades": 11
+            }
+          }
+        }
+      },
+      {
+        "shortcut": "single-pair concentration",
+        "tested_how": "reported real per-symbol OOS trade and gross-PnL shares; flag if any pair has <20% of trades, zero trades, or >80% of gross PnL",
+        "result": "clean",
+        "evidence": {
+          "result": "clean",
+          "tested_how": "reported real per-symbol OOS trade and gross-PnL shares; flag if any pair has <20% of trades, zero trades, or >80% of gross PnL",
+          "shares": {
+            "BTCUSDT": {
+              "trades": 11,
+              "trades_share": 0.6470588235294118,
+              "gross_share": 0.5115032740671064,
+              "net_return": -0.02535824827824562
+            },
+            "ETHUSDT": {
+              "trades": 6,
+              "trades_share": 0.35294117647058826,
+              "gross_share": 0.4884967259328936,
+              "net_return": -0.08130854255187647
+            }
+          }
+        }
+      }
+    ]
+  }
+}

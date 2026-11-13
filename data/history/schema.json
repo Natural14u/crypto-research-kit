@@ -1,0 +1,36 @@
+{
+  "checksum": "sha256 over canonical row text (content) and over the parquet file bytes (file)",
+  "datasets": {
+    "bars": {
+      "columns": {
+        "close": "DOUBLE",
+        "close_time_ms": "BIGINT",
+        "high": "DOUBLE",
+        "low": "DOUBLE",
+        "open": "DOUBLE",
+        "open_time_ms": "BIGINT",
+        "synthetic": "BOOLEAN",
+        "volume": "DOUBLE"
+      },
+      "primary_key": [
+        "open_time_ms"
+      ],
+      "row_semantics": "one OHLCV bar per open_time; volume in base units",
+      "time_semantics": "close_time_ms = open_time_ms + timeframe_ms (exclusive boundary). A bar is visible at as_of iff close_time_ms <= as_of_ms. This is intentionally NOT the venue's inclusive last-trade millisecond (Binance reports closeTime = openTime + interval - 1 ms); the extra millisecond is irrelevant because all data is aggregated on the open grid."
+    },
+    "funding": {
+      "columns": {
+        "funding_rate": "DOUBLE",
+        "funding_time_ms": "BIGINT"
+      },
+      "primary_key": [
+        "funding_time_ms"
+      ],
+      "row_semantics": "one realised funding rate per settlement time",
+      "time_semantics": "visible at as_of iff funding_time_ms <= as_of_ms"
+    }
+  },
+  "gap_policy_default": "reject: gaps are reported and the build fails; forward-fill is opt-in only",
+  "partition_layout": "schema_version=<v>/venue=<venue>/symbol=<symbol>/timeframe=<timeframe>",
+  "schema_version": 1
+}

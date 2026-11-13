@@ -1,0 +1,185 @@
+{
+  "bar_close_time_convention": "close_time_ms = open_time_ms + timeframe_ms (exclusive boundary). A bar is visible at as_of iff close_time_ms <= as_of_ms. This is intentionally NOT the venue's inclusive last-trade millisecond (Binance reports closeTime = openTime + interval - 1 ms); the extra millisecond is irrelevant because all data is aggregated on the open grid.",
+  "category": "spot",
+  "dataset_sha256": "0ad9da77c4654b42c1a916627310b1330ef7e13d8b61df022058c13b6efd2609",
+  "files": [
+    {
+      "first_time_ms": 1625486400000,
+      "kind": "bars",
+      "last_time_ms": 1790812800000,
+      "path": "schema_version=1/venue=bybit/symbol=BTCUSDT/timeframe=1h/bars.parquet",
+      "rows": 45924,
+      "sha256_content": "4ae83abff82011a582638daf4138bd1ad7f04882aafab8407f55d7df1ac48a65",
+      "sha256_file": "6e258ab49955105b2ef7018115eacbb547ed18c512633cc984c5a1c259e7402e",
+      "symbol": "BTCUSDT",
+      "timeframe": "1h"
+    },
+    {
+      "first_time_ms": 1625486400000,
+      "kind": "bars",
+      "last_time_ms": 1790812800000,
+      "path": "schema_version=1/venue=bybit/symbol=ETHUSDT/timeframe=1h/bars.parquet",
+      "rows": 45924,
+      "sha256_content": "b820a8cfd2c5bdc14bbe21d723adf12ca8adca8bd7a493de9ccf4332b36f13a6",
+      "sha256_file": "18a9fbb1acca9fd8ee17c7534cff1ee8b6f7a2050bfa5126df2c282770925abf",
+      "symbol": "ETHUSDT",
+      "timeframe": "1h"
+    }
+  ],
+  "gap_policy": "report",
+  "generated_at_utc": "2026-11-10T08:55:35.389766Z",
+  "provenance": {
+    "authentication": "none; public endpoints only; no credentials read",
+    "bar_close_time_convention": "close_time_ms = open_time_ms + timeframe_ms; load() includes a bar iff close_time_ms <= as_of_ms",
+    "endpoints": {
+      "funding": "GET https://api.bybit.com/v5/market/funding/history",
+      "ohlcv": "GET https://api.bybit.com/v5/market/kline"
+    },
+    "gap_policy": "report",
+    "probe": [
+      {
+        "body_bytes": 358,
+        "checked_at_utc": "2026-11-10T08:54:17.708670Z",
+        "error": null,
+        "latency_ms": 313.41,
+        "name": "binance-spot-klines",
+        "ok": true,
+        "params": {
+          "interval": "1h",
+          "limit": 2,
+          "symbol": "BTCUSDT"
+        },
+        "snippet": "[[1794294000000,\"74655.09000000\",\"74996.01000000\",\"74648.00000000\",\"74848.60000000\",\"460.43922000\",1794297599999,\"34455305.80689600\",93981,\"315.11080000\",\"23582259.01016320\",\"0\"],[1794297600000,\"74848.60000000\",\"74890.01000000\",\"74462.35000",
+        "status_code": 200,
+        "url": "https://api.binance.com/api/v3/klines"
+      },
+      {
+        "body_bytes": 285,
+        "checked_at_utc": "2026-11-10T08:54:18.022114Z",
+        "error": null,
+        "latency_ms": 407.98,
+        "name": "binance-usdm-klines",
+        "ok": true,
+        "params": {
+          "interval": "1h",
+          "limit": 2,
+          "symbol": "BTCUSDT"
+        },
+        "snippet": "[[1794294000000,\"74627.10\",\"74966.70\",\"74611.00\",\"74805.40\",\"3198.332\",1794297599999,\"239293920.99360\",81234,\"2027.872\",\"151733239.75840\",\"0\"],[1794297600000,\"74805.50\",\"74858.40\",\"74425.00\",\"74607.00\",\"4376.438\",1794301199999,\"326491723.74",
+        "status_code": 200,
+        "url": "https://fapi.binance.com/fapi/v1/klines"
+      },
+      {
+        "body_bytes": 253,
+        "checked_at_utc": "2026-11-10T08:54:18.430143Z",
+        "error": null,
+        "latency_ms": 384.11,
+        "name": "binance-usdm-funding",
+        "ok": true,
+        "params": {
+          "limit": 2,
+          "symbol": "BTCUSDT"
+        },
+        "snippet": "[{\"symbol\":\"BTCUSDT\",\"fundingTime\":1794268800000,\"fundingRate\":\"0.00010000\",\"markPrice\":\"75331.44223188\",\"rateType\":\"Regular\"},{\"symbol\":\"BTCUSDT\",\"fundingTime\":1794297600000,\"fundingRate\":\"0.00010000\",\"markPrice\":\"74812.70000000\",\"rateType",
+        "status_code": 200,
+        "url": "https://fapi.binance.com/fapi/v1/fundingRate"
+      },
+      {
+        "body_bytes": 294,
+        "checked_at_utc": "2026-11-10T08:54:18.814300Z",
+        "error": null,
+        "latency_ms": 369.3,
+        "name": "bybit-linear-klines",
+        "ok": true,
+        "params": {
+          "category": "linear",
+          "interval": "60",
+          "limit": 2,
+          "symbol": "BTCUSDT"
+        },
+        "snippet": "{\"retCode\":0,\"retMsg\":\"OK\",\"result\":{\"symbol\":\"BTCUSDT\",\"category\":\"linear\",\"list\":[[\"1794297600000\",\"74799.9\",\"74852.3\",\"74422.1\",\"74594.9\",\"1586.309\",\"118347999.2213\"],[\"1794294000000\",\"74627.9\",\"74963.4\",\"74603.1\",\"74799.9\",\"1203.126\",\"9",
+        "status_code": 200,
+        "url": "https://api.bybit.com/v5/market/kline"
+      },
+      {
+        "body_bytes": 278,
+        "checked_at_utc": "2026-11-10T08:54:19.183639Z",
+        "error": null,
+        "latency_ms": 371.82,
+        "name": "bybit-linear-funding",
+        "ok": true,
+        "params": {
+          "category": "linear",
+          "limit": 2,
+          "symbol": "BTCUSDT"
+        },
+        "snippet": "{\"retCode\":0,\"retMsg\":\"OK\",\"result\":{\"category\":\"linear\",\"list\":[{\"symbol\":\"BTCUSDT\",\"fundingRate\":\"0.00003249\",\"fundingRateTimestamp\":\"1794297600000\"},{\"symbol\":\"BTCUSDT\",\"fundingRate\":\"0.00007322\",\"fundingRateTimestamp\":\"1794268800000\"}]}",
+        "status_code": 200,
+        "url": "https://api.bybit.com/v5/market/funding/history"
+      },
+      {
+        "body_bytes": 232,
+        "checked_at_utc": "2026-11-10T08:54:19.555505Z",
+        "error": null,
+        "latency_ms": 350.26,
+        "name": "okx-swap-candles",
+        "ok": true,
+        "params": {
+          "bar": "1H",
+          "instId": "BTC-USDT-SWAP",
+          "limit": 2
+        },
+        "snippet": "{\"code\":\"0\",\"data\":[[\"1794297600000\",\"74801.4\",\"74852\",\"74418.1\",\"74610\",\"215105.93\",\"2151.0593\",\"160478686.17982\",\"0\"],[\"1794294000000\",\"74629.1\",\"74960\",\"74611.6\",\"74801.4\",\"153653.03\",\"1536.5303\",\"114941741.62863\",\"1\"]],\"msg\":\"\"}",
+        "status_code": 200,
+        "url": "https://www.okx.com/api/v5/market/candles"
+      },
+      {
+        "body_bytes": 127,
+        "checked_at_utc": "2026-11-10T08:54:19.905805Z",
+        "error": null,
+        "latency_ms": 323.44,
+        "name": "kraken-futures-candles",
+        "ok": false,
+        "params": {
+          "interval": "1h",
+          "symbol": "PF_XBTUSD"
+        },
+        "snippet": "{\"status\":\"NOT_FOUND\",\"result\":\"error\",\"errors\":[{\"code\":0,\"message\":\"404 NOT_FOUND\"}],\"serverTime\":\"2026-11-10T08:54:20.213Z\"}",
+        "status_code": 404,
+        "url": "https://futures.kraken.com/derivatives/api/v3/candles"
+      },
+      {
+        "body_bytes": 21154,
+        "checked_at_utc": "2026-11-10T08:54:20.229288Z",
+        "error": null,
+        "latency_ms": 320.67,
+        "name": "coinbase-candles",
+        "ok": true,
+        "params": {
+          "granularity": 3600
+        },
+        "snippet": "[[1794297600,74350,74789.32,74736.85,74559.57,206.3715356],[1794294000,74541.04,74896.69,74558.59,74740.49,121.78621059],[1794290400,74464.34,74719.4,74713.17,74558.58,132.38028827],[1794286800,74646.25,74902.89,74683.34,74713.16,266.378664",
+        "status_code": 200,
+        "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles"
+      }
+    ],
+    "retry": {
+      "base_delay_s": 0.5,
+      "factor": 2.0,
+      "max_attempts": 6,
+      "max_delay_s": 8.0,
+      "retry_on": "transport errors, HTTP 429, HTTP 5xx"
+    },
+    "source": "Bybit v5 public REST (spot)",
+    "toolchain": {
+      "duckdb": "1.5.5",
+      "python": "3.12.3"
+    }
+  },
+  "range": {
+    "end_ms": 1790812800000,
+    "start_ms": 1622505600000
+  },
+  "schema_version": 1,
+  "venue": "bybit"
+}

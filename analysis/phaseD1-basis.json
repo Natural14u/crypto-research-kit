@@ -1,0 +1,259 @@
+{
+  "generated_at_utc": "2026-11-13T07:23:00.597747Z",
+  "commands": [
+    {
+      "name": "spot_verify",
+      "command": "/usr/bin/python3 -m src.data verify --data-root data/spot",
+      "exit_code": 0,
+      "stdout": "{\n  \"data_root\": \"data/spot\",\n  \"ok\": true,\n  \"problems\": []\n}",
+      "stderr": ""
+    },
+    {
+      "name": "perp_verify",
+      "command": "/usr/bin/python3 -m src.data verify --data-root data/history",
+      "exit_code": 0,
+      "stdout": "{\n  \"data_root\": \"data/history\",\n  \"ok\": true,\n  \"problems\": []\n}",
+      "stderr": ""
+    },
+    {
+      "name": "data_tests",
+      "command": "/usr/bin/python3 -m pytest tests/data -q",
+      "exit_code": 0,
+      "stdout": "........................................................................ [ 84%]\n.............                                                            [100%]\n85 passed in 4.17s",
+      "stderr": ""
+    }
+  ],
+  "datasets": {
+    "spot": {
+      "category": "spot",
+      "dataset_sha256": "0ad9da77c4654b42c1a916627310b1330ef7e13d8b61df022058c13b6efd2609",
+      "gap_policy": "report",
+      "requested_start_ms": 1622505600000,
+      "requested_end_ms": 1790812800000,
+      "provenance_source": "Bybit v5 public REST (spot)",
+      "files": [
+        {
+          "symbol": "BTCUSDT",
+          "rows": 45924,
+          "path": "schema_version=1/venue=bybit/symbol=BTCUSDT/timeframe=1h/bars.parquet",
+          "first_time_ms": 1625486400000,
+          "last_time_ms": 1790812800000,
+          "sha256_file": "6e258ab49955105b2ef7018115eacbb547ed18c512633cc984c5a1c259e7402e",
+          "leading_gap_days": 34.5
+        },
+        {
+          "symbol": "ETHUSDT",
+          "rows": 45924,
+          "path": "schema_version=1/venue=bybit/symbol=ETHUSDT/timeframe=1h/bars.parquet",
+          "first_time_ms": 1625486400000,
+          "last_time_ms": 1790812800000,
+          "sha256_file": "18a9fbb1acca9fd8ee17c7534cff1ee8b6f7a2050bfa5126df2c282770925abf",
+          "leading_gap_days": 34.5
+        }
+      ]
+    },
+    "perp": {
+      "category": "linear",
+      "dataset_sha256": "cddf42af1561a5551c62155b42b2b40e633469f675abb3a3e0544d9230e02563",
+      "gap_policy": "report",
+      "requested_start_ms": 1585699200000,
+      "requested_end_ms": 1790812800000,
+      "provenance_source": "Bybit v5 public REST (linear USDT perpetuals)",
+      "files": [
+        {
+          "symbol": "BTCUSDT",
+          "rows": 56976,
+          "path": "schema_version=1/venue=bybit/symbol=BTCUSDT/timeframe=1h/bars.parquet",
+          "first_time_ms": 1585699200000,
+          "last_time_ms": 1790812800000,
+          "sha256_file": "785cf325ce2cb4a14c9274f021ed81490865b2d9a598b3f7273ef4bbb935621d"
+        },
+        {
+          "symbol": "ETHUSDT",
+          "rows": 48624,
+          "path": "schema_version=1/venue=bybit/symbol=ETHUSDT/timeframe=1h/bars.parquet",
+          "first_time_ms": 1615766400000,
+          "last_time_ms": 1790812800000,
+          "sha256_file": "9a3606fe134b1d4ab58bc1def7c9752661b12d4fc96207ed02ec7f5ed730dff5"
+        }
+      ]
+    }
+  },
+  "basis": {
+    "BTCUSDT": {
+      "train": {
+        "symbol": "BTCUSDT",
+        "bars": 21828,
+        "step_ms": 3600000,
+        "first_open": "2021-07-05T12:00:00Z",
+        "last_close": "2024-01-01T00:00:00Z",
+        "spot_unmatched": 0,
+        "perp_unmatched": 828,
+        "mean_bps": -1.8708918738418359,
+        "sd_bps": 6.391943891248091,
+        "p1_bps": -12.390527031782982,
+        "p99_bps": 16.822084778706834,
+        "min_bps": -224.54329253278283,
+        "max_bps": 96.0928139286965,
+        "change_1d_sd_bps": 6.1279998353796525,
+        "change_7d_sd_bps": 6.68697837770182,
+        "worst_1d_change_bps": -219.10505063138518,
+        "best_1d_change_bps": 218.94403484577052,
+        "worst_7d_change_bps": -225.065900379654,
+        "best_7d_change_bps": 223.07745704430727,
+        "widening_k": 3.0,
+        "widening_window": 168,
+        "widening_events": 228,
+        "widening_events_per_year": 91.56349642660804
+      },
+      "validation": {
+        "symbol": "BTCUSDT",
+        "bars": 13128,
+        "step_ms": 3600000,
+        "first_open": "2024-01-01T00:00:00Z",
+        "last_close": "2025-07-01T00:00:00Z",
+        "spot_unmatched": 0,
+        "perp_unmatched": 0,
+        "mean_bps": -1.6089026380683369,
+        "sd_bps": 4.987307244871603,
+        "p1_bps": -6.695396798540787,
+        "p99_bps": 12.702498928118581,
+        "min_bps": -9.448586085486488,
+        "max_bps": 34.10041760873783,
+        "change_1d_sd_bps": 2.41954436290186,
+        "change_7d_sd_bps": 3.8082675898247773,
+        "worst_1d_change_bps": -30.68387595643651,
+        "best_1d_change_bps": 37.698955530436336,
+        "worst_7d_change_bps": -38.60618988937525,
+        "best_7d_change_bps": 38.00321660363037,
+        "widening_k": 3.0,
+        "widening_window": 168,
+        "widening_events": 186,
+        "widening_events_per_year": 124.1983546617916
+      },
+      "train_plus_validation": {
+        "symbol": "BTCUSDT",
+        "bars": 34956,
+        "step_ms": 3600000,
+        "first_open": "2021-07-05T12:00:00Z",
+        "last_close": "2025-07-01T00:00:00Z",
+        "spot_unmatched": 0,
+        "perp_unmatched": 828,
+        "mean_bps": -1.7724997612650395,
+        "sd_bps": 5.905102414167283,
+        "p1_bps": -11.120540429379544,
+        "p99_bps": 15.6249904154888,
+        "min_bps": -224.54329253278283,
+        "max_bps": 96.0928139286965,
+        "change_1d_sd_bps": 5.063452530459867,
+        "change_7d_sd_bps": 5.782696906907401,
+        "worst_1d_change_bps": -219.10505063138518,
+        "best_1d_change_bps": 218.94403484577052,
+        "worst_7d_change_bps": -225.065900379654,
+        "best_7d_change_bps": 223.07745704430727,
+        "widening_k": 3.0,
+        "widening_window": 168,
+        "widening_events": 417,
+        "widening_events_per_year": 104.57209062821833
+      }
+    },
+    "ETHUSDT": {
+      "train": {
+        "symbol": "ETHUSDT",
+        "bars": 21828,
+        "step_ms": 3600000,
+        "first_open": "2021-07-05T12:00:00Z",
+        "last_close": "2024-01-01T00:00:00Z",
+        "spot_unmatched": 0,
+        "perp_unmatched": 828,
+        "mean_bps": -2.689534542641095,
+        "sd_bps": 6.894200738315501,
+        "p1_bps": -14.986185610012148,
+        "p99_bps": 17.3209189969248,
+        "min_bps": -261.7937316993812,
+        "max_bps": 39.59016844150342,
+        "change_1d_sd_bps": 6.940223041743924,
+        "change_7d_sd_bps": 7.309747537497179,
+        "worst_1d_change_bps": -280.91581558158936,
+        "best_1d_change_bps": 252.54122961431034,
+        "worst_7d_change_bps": -257.6334289661197,
+        "best_7d_change_bps": 260.83878907551815,
+        "widening_k": 3.0,
+        "widening_window": 168,
+        "widening_events": 289,
+        "widening_events_per_year": 116.06074766355141
+      },
+      "validation": {
+        "symbol": "ETHUSDT",
+        "bars": 13128,
+        "step_ms": 3600000,
+        "first_open": "2024-01-01T00:00:00Z",
+        "last_close": "2025-07-01T00:00:00Z",
+        "spot_unmatched": 0,
+        "perp_unmatched": 0,
+        "mean_bps": -1.6003376958659599,
+        "sd_bps": 5.334781699893066,
+        "p1_bps": -7.234196167964568,
+        "p99_bps": 12.576637490944607,
+        "min_bps": -9.941546440005444,
+        "max_bps": 39.25469436599993,
+        "change_1d_sd_bps": 2.5389952387751116,
+        "change_7d_sd_bps": 4.047284331826791,
+        "worst_1d_change_bps": -35.14058187750191,
+        "best_1d_change_bps": 44.96467810891303,
+        "worst_7d_change_bps": -41.78194124642931,
+        "best_7d_change_bps": 45.33918075837584,
+        "widening_k": 3.0,
+        "widening_window": 168,
+        "widening_events": 187,
+        "widening_events_per_year": 124.86608775137113
+      },
+      "train_plus_validation": {
+        "symbol": "ETHUSDT",
+        "bars": 34956,
+        "step_ms": 3600000,
+        "first_open": "2021-07-05T12:00:00Z",
+        "last_close": "2025-07-01T00:00:00Z",
+        "spot_unmatched": 0,
+        "perp_unmatched": 828,
+        "mean_bps": -2.2804781230145936,
+        "sd_bps": 6.375444374081756,
+        "p1_bps": -13.254570808284516,
+        "p99_bps": 15.69390106821184,
+        "min_bps": -261.7937316993812,
+        "max_bps": 39.59016844150342,
+        "change_1d_sd_bps": 5.700258164207458,
+        "change_7d_sd_bps": 6.294728451657366,
+        "worst_1d_change_bps": -280.91581558158936,
+        "best_1d_change_bps": 252.54122961431034,
+        "worst_7d_change_bps": -257.6334289661197,
+        "best_7d_change_bps": 260.83878907551815,
+        "widening_k": 3.0,
+        "widening_window": 168,
+        "widening_events": 479,
+        "widening_events_per_year": 120.11997940267764
+      }
+    }
+  },
+  "checksums": {
+    "BTCUSDT": {
+      "spot_file_sha256": "6e258ab49955105b2ef7018115eacbb547ed18c512633cc984c5a1c259e7402e",
+      "perp_file_sha256": "785cf325ce2cb4a14c9274f021ed81490865b2d9a598b3f7273ef4bbb935621d",
+      "differ": true
+    },
+    "ETHUSDT": {
+      "spot_file_sha256": "18a9fbb1acca9fd8ee17c7534cff1ee8b6f7a2050bfa5126df2c282770925abf",
+      "perp_file_sha256": "9a3606fe134b1d4ab58bc1def7c9752661b12d4fc96207ed02ec7f5ed730dff5",
+      "differ": true
+    }
+  },
+  "tests": {
+    "data_suite": "85 passed in 4.17s",
+    "lookahead_test": {
+      "command": "/usr/bin/python3 -m pytest tests/data/test_basis.py -q -k as_of_bound or future_spike",
+      "exit_code": 0,
+      "summary": "2 passed, 13 deselected in 0.68s"
+    }
+  },
+  "sealed_slice_read": false
+}

@@ -1,0 +1,16 @@
+candidates/
+*.pyc
+__pycache__/
+.venv/
+node_modules/
+/data/
+.env
+.env.*
+.pytest_cache/
+.ruff_cache/
+*.sqlite
+*.db
+reports/raw/
+.mypy_cache/
+.omo/
+.codegraph

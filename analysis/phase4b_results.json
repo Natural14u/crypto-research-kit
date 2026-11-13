@@ -1,0 +1,3650 @@
+{
+  "meta": {
+    "schema_version": 2,
+    "generated_at_utc": "2026-10-30T08:34:45.858531+00:00",
+    "command": "python3 -m src.backtest.cli --registry v2 --out-prefix phase4b --report-name analysis/phase4b-v2-evaluation.md",
+    "symbols": [
+      "BTCUSDT",
+      "ETHUSDT"
+    ],
+    "bars": {
+      "BTCUSDT": {
+        "train": 22656,
+        "validation": 13128,
+        "combined": 35784
+      },
+      "ETHUSDT": {
+        "train": 22656,
+        "validation": 13128,
+        "combined": 35784
+      }
+    },
+    "sealed_test_guard_passed": true,
+    "sealed_test_window": {
+      "start": "2025-07-01T00:00:00+00:00",
+      "end": "2026-10-01T00:00:00+00:00",
+      "read": false
+    },
+    "impact_bps": 1.0,
+    "cost": {
+      "fee_bps_per_side": 5.5,
+      "slippage_bps_per_side": 2.0,
+      "impact_bps_per_side": 1.0,
+      "one_way_bps": 8.5,
+      "round_trip_bps": 17.0,
+      "funding": "actual historical rates, charged at each settlement",
+      "stress": "2x fee + slippage + market impact"
+    },
+    "embargo_bars": 240,
+    "n_folds": 4,
+    "in_sample_definition": "train slice [2021-06-01T00:00:00+00:00, 2024-01-01T00:00:00+00:00); descriptive, not gate-eligible",
+    "oos_definition": "validation slice [2024-01-01T00:00:00+00:00, 2025-07-01T00:00:00+00:00); every fold val_start >= 2024-01-01 and is_oos=true",
+    "max_dd_convention": "concatenated equal-weight OOS equity curve: per-symbol fold equity curves chained multiplicatively, then averaged across symbols; the reported max drawdown is from that single curve. Median/worst fold drawdowns are stored alongside for transparency.",
+    "monthly_bucketing": "calendar month (UTC) of trade exit/realisation time",
+    "regime_method": "Wilder ADX(14) on OOS bars: trending >=25, range-bound <=20; gate requires both >=10% of valid bars for every symbol",
+    "parameter_selection": "candidate.defaults as registered; no Phase-4 parameter selection on evaluation folds. (The Phase-3 train-only sweep is documented in analysis/phase3-strategy-lab.md and was not re-tuned here.)",
+    "purge": "train_end = val_start - max(embargo_bars, measured max holding bars); training samples whose label window could overlap validation are removed before scoring",
+    "stability_primary_data": "BTCUSDT train+validation combined (continuity with the prior JSON artifact; grid size 21/21/27)",
+    "stability_oos_data": "BTCUSDT validation-only (stricter diagnostic)",
+    "artifacts": {
+      "results": "analysis/phase4b_results.json",
+      "audit": "analysis/phase4b_audit.json",
+      "report": "analysis/phase4b-v2-evaluation.md"
+    },
+    "registry": "v2",
+    "phase": "4b",
+    "report_title": "Phase 4b \u2014 v2 candidates through the Phase-4 gate (Spec I2 Task 4)",
+    "audit_trail": "Phase 4 first delivery was rejected (the report contradicted its own artifacts and three sections were fabricated), reworked, and independently reproduced by the coordinator. Phase 4b applies the identical compound gate to the registered candidates without re-tuning."
+  },
+  "analysis": {
+    "guard": {
+      "sealed_slice_guard_passed": true,
+      "test_slice_read": false,
+      "test_window": {
+        "start": "2025-07-01T00:00:00+00:00",
+        "end": "2026-10-01T00:00:00+00:00"
+      }
+    },
+    "regimes_in_sample": {
+      "window": {
+        "start": "2021-06-01T00:00:00+00:00",
+        "end": "2024-01-01T00:00:00+00:00"
+      },
+      "per_symbol": {
+        "BTCUSDT": {
+          "method": "Wilder ADX(14): trending >=25, range-bound <=20, else transition",
+          "period": 14,
+          "trend_threshold": 25.0,
+          "range_threshold": 20.0,
+          "min_share": 0.1,
+          "bars": 22642,
+          "trending_bars": 11604,
+          "range_bars": 6856,
+          "transition_bars": 4182,
+          "trending_frac": 0.5124988958572564,
+          "range_frac": 0.3028001059977034,
+          "transition_frac": 0.18470099814504018,
+          "adx_median": 25.37701978873507,
+          "adx_p10": 14.336981868065177,
+          "adx_p90": 45.496660555587916,
+          "realised_vol_annualised_median": null,
+          "regimes_ok": true,
+          "reason": "both trending and range-bound regimes cover >= 10% of valid OOS bars"
+        },
+        "ETHUSDT": {
+          "method": "Wilder ADX(14): trending >=25, range-bound <=20, else transition",
+          "period": 14,
+          "trend_threshold": 25.0,
+          "range_threshold": 20.0,
+          "min_share": 0.1,
+          "bars": 22642,
+          "trending_bars": 11716,
+          "range_bars": 6607,
+          "transition_bars": 4319,
+          "trending_frac": 0.5174454553484674,
+          "range_frac": 0.29180284427170744,
+          "transition_frac": 0.1907517003798251,
+          "adx_median": 25.436641865252774,
+          "adx_p10": 14.88322029364528,
+          "adx_p90": 44.639530709750254,
+          "realised_vol_annualised_median": null,
+          "regimes_ok": true,
+          "reason": "both trending and range-bound regimes cover >= 10% of valid OOS bars"
+        }
+      },
+      "regimes_ok": true
+    },
+    "regimes_oos": {
+      "window": {
+        "start": "2024-01-01T00:00:00+00:00",
+        "end": "2025-07-01T00:00:00+00:00"
+      },
+      "per_symbol": {
+        "BTCUSDT": {
+          "method": "Wilder ADX(14): trending >=25, range-bound <=20, else transition",
+          "period": 14,
+          "trend_threshold": 25.0,
+          "range_threshold": 20.0,
+          "min_share": 0.1,
+          "bars": 13114,
+          "trending_bars": 6578,
+          "range_bars": 4197,
+          "transition_bars": 2339,
+          "trending_frac": 0.5016013420771694,
+          "range_frac": 0.3200396522800061,
+          "transition_frac": 0.17835900564282448,
+          "adx_median": 25.046074004175267,
+          "adx_p10": 13.79535761788272,
+          "adx_p90": 43.53259560483275,
+          "realised_vol_annualised_median": null,
+          "regimes_ok": true,
+          "reason": "both trending and range-bound regimes cover >= 10% of valid OOS bars"
+        },
+        "ETHUSDT": {
+          "method": "Wilder ADX(14): trending >=25, range-bound <=20, else transition",
+          "period": 14,
+          "trend_threshold": 25.0,
+          "range_threshold": 20.0,
+          "min_share": 0.1,
+          "bars": 13114,
+          "trending_bars": 6326,
+          "range_bars": 4202,
+          "transition_bars": 2586,
+          "trending_frac": 0.4823852371511362,
+          "range_frac": 0.32042092420314167,
+          "transition_frac": 0.19719383864572212,
+          "adx_median": 24.517163050122306,
+          "adx_p10": 14.552584579180081,
+          "adx_p90": 45.399688867850436,
+          "realised_vol_annualised_median": null,
+          "regimes_ok": true,
+          "reason": "both trending and range-bound regimes cover >= 10% of valid OOS bars"
+        }
+      },
+      "regimes_ok": true
+    },
+    "contradictions_resolved": {
+      "payoff": "OOS payoff is read from aggregate trades in this JSON",
+      "max_dd": "chained OOS portfolio drawdown replaces median-of-folds",
+      "stability_grid_size": "grid_size is 2*params+1, stored per candidate",
+      "stability_profitable": "profitable_count/grid_size, stored per candidate",
+      "vol_breakout_1x_profitable": "stress.1x.profitable is computed, not asserted"
+    }
+  },
+  "regime-switch": {
+    "cand": "regime-switch",
+    "params": {
+      "atr_fast": 14,
+      "atr_slow": 50,
+      "trend_thresh": 1.15,
+      "range_thresh": 0.95,
+      "donchian_n": 55,
+      "sma_fast": 50,
+      "sma_slow": 100,
+      "roc_n": 20,
+      "z_window": 40,
+      "z_entry": 2.0,
+      "rsi_n": 14,
+      "rsi_extreme": 25,
+      "volume_n": 24,
+      "vol_mult": 1.1
+    },
+    "trades_oos": 474,
+    "win_rate": 0.41139240506329117,
+    "expectancy": -0.0013971575541616252,
+    "profit_factor": 0.656573432034526,
+    "payoff": 0.9394050642955525,
+    "max_dd": 0.30768787448432544,
+    "max_dd_convention": "concatenated equal-weight OOS equity curve (folds chained multiplicatively, symbols averaged)",
+    "median_fold_max_dd": 0.12214338918053802,
+    "worst_fold_max_dd": 0.20359129815934884,
+    "sharpe": -2.3808561456847084,
+    "calmar": -0.6635695077902546,
+    "final_equity": 0.7103398575508741,
+    "total_return": -0.28966014244912586,
+    "mc_prof": 0.0,
+    "stress2x": false,
+    "verdict": "FAIL \u2014 failed on expectancy>0, profit_factor>=1.3, maxDD<=20%, calmar>=0.5, MC>=95% profitable, stability>=80% profitable, 2x fee/slippage profitable, >=70% positive monthly",
+    "failed_criteria": [
+      "expectancy>0",
+      "profit_factor>=1.3",
+      "maxDD<=20%",
+      "calmar>=0.5",
+      "MC>=95% profitable",
+      "stability>=80% profitable",
+      "2x fee/slippage profitable",
+      ">=70% positive monthly"
+    ],
+    "criteria": {
+      "trades>=200": {
+        "value": 474,
+        "threshold": 200,
+        "pass": true
+      },
+      "regimes>=2": {
+        "value": true,
+        "threshold": "trending and range-bound each >=10% of OOS bars",
+        "pass": true
+      },
+      "expectancy>0": {
+        "value": -0.0013971575541616252,
+        "threshold": 0.0,
+        "pass": false
+      },
+      "profit_factor>=1.3": {
+        "value": 0.656573432034526,
+        "threshold": 1.3,
+        "pass": false
+      },
+      "payoff>=0.8": {
+        "value": 0.9394050642955525,
+        "threshold": 0.8,
+        "pass": true
+      },
+      "maxDD<=20%": {
+        "value": 30.768787448432544,
+        "threshold": 20.0,
+        "pass": false
+      },
+      "calmar>=0.5": {
+        "value": -0.6635695077902546,
+        "threshold": 0.5,
+        "pass": false
+      },
+      "MC>=95% profitable": {
+        "value": 0.0,
+        "threshold": 95.0,
+        "pass": false
+      },
+      "stability>=80% profitable": {
+        "value": 0.0,
+        "threshold": 80.0,
+        "pass": false
+      },
+      "2x fee/slippage profitable": {
+        "value": false,
+        "threshold": true,
+        "pass": false
+      },
+      ">=70% positive monthly": {
+        "value": 33.33333333333333,
+        "threshold": 70.0,
+        "pass": false
+      }
+    },
+    "fold_results": [
+      {
+        "fold": 1,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2023-12-22T00:00:00+00:00",
+        "val_start": "2024-01-01T00:00:00+00:00",
+        "val_end": "2024-05-16T18:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 5,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)",
+        "symbol": "BTCUSDT",
+        "bars": 3282,
+        "trades": 70,
+        "win_rate": 0.3142857142857143,
+        "expectancy": -0.002533573382926673,
+        "profit_factor": 0.4422125191748318,
+        "payoff": 0.9648273145632693,
+        "max_dd": 0.20359129815934884,
+        "sharpe": -3.624888566805359,
+        "calmar": -1.8779013259188724,
+        "final_equity": 0.8349500402311731,
+        "total_return": -0.16504995976882686,
+        "funding_paid": 0.0008876300000000001
+      },
+      {
+        "fold": 1,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2023-12-22T00:00:00+00:00",
+        "val_start": "2024-01-01T00:00:00+00:00",
+        "val_end": "2024-05-16T18:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 5,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)",
+        "symbol": "ETHUSDT",
+        "bars": 3282,
+        "trades": 65,
+        "win_rate": 0.4307692307692308,
+        "expectancy": -0.0014668521561010967,
+        "profit_factor": 0.6641414862876399,
+        "payoff": 0.8776155354515242,
+        "max_dd": 0.12711379384109756,
+        "sharpe": -2.146556910339766,
+        "calmar": -1.8223819685188394,
+        "final_equity": 0.9060522104389611,
+        "total_return": -0.09394778956103889,
+        "funding_paid": 0.0010236099999999999
+      },
+      {
+        "fold": 2,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2024-05-06T18:00:00+00:00",
+        "val_start": "2024-05-16T18:00:00+00:00",
+        "val_end": "2024-09-30T12:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 5,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)",
+        "symbol": "BTCUSDT",
+        "bars": 3282,
+        "trades": 57,
+        "win_rate": 0.47368421052631576,
+        "expectancy": -0.0004630682904345733,
+        "profit_factor": 0.8503293415349455,
+        "payoff": 0.9448103794832728,
+        "max_dd": 0.0394672956534633,
+        "sharpe": -0.8939953088330351,
+        "calmar": -1.8347076277875787,
+        "final_equity": 0.9722498977144659,
+        "total_return": -0.027750102285534095,
+        "funding_paid": -0.00018849
+      },
+      {
+        "fold": 2,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2024-05-06T18:00:00+00:00",
+        "val_start": "2024-05-16T18:00:00+00:00",
+        "val_end": "2024-09-30T12:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 5,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)",
+        "symbol": "ETHUSDT",
+        "bars": 3282,
+        "trades": 61,
+        "win_rate": 0.47540983606557374,
+        "expectancy": -0.0012808776289712548,
+        "profit_factor": 0.6986418286141312,
+        "payoff": 0.7709151212293861,
+        "max_dd": 0.11717298451997848,
+        "sharpe": -1.2036879459617547,
+        "calmar": -1.7010073709128861,
+        "final_equity": 0.920145568327151,
+        "total_return": -0.079854431672849,
+        "funding_paid": -0.00019506
+      },
+      {
+        "fold": 3,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2024-09-20T12:00:00+00:00",
+        "val_start": "2024-09-30T12:00:00+00:00",
+        "val_end": "2025-02-14T06:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 5,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)",
+        "symbol": "BTCUSDT",
+        "bars": 3282,
+        "trades": 60,
+        "win_rate": 0.36666666666666664,
+        "expectancy": -0.0014406663635351017,
+        "profit_factor": 0.5357744610250835,
+        "payoff": 0.9254286144978714,
+        "max_dd": 0.11029421822330865,
+        "sharpe": -2.917232157472271,
+        "calmar": -1.8921239918391932,
+        "final_equity": 0.9160956202184516,
+        "total_return": -0.08390437978154841,
+        "funding_paid": 0.00014485000000000002
+      },
+      {
+        "fold": 3,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2024-09-20T12:00:00+00:00",
+        "val_start": "2024-09-30T12:00:00+00:00",
+        "val_end": "2025-02-14T06:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 5,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)",
+        "symbol": "ETHUSDT",
+        "bars": 3282,
+        "trades": 50,
+        "win_rate": 0.44,
+        "expectancy": -0.0011473383069187726,
+        "profit_factor": 0.7668487099307052,
+        "payoff": 0.9759892671845339,
+        "max_dd": 0.1538950731124613,
+        "sharpe": -1.0885080793018045,
+        "calmar": -0.9754928754758672,
+        "final_equity": 0.9409157382624838,
+        "total_return": -0.05908426173751624,
+        "funding_paid": -0.00060182
+      },
+      {
+        "fold": 4,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2025-02-04T06:00:00+00:00",
+        "val_start": "2025-02-14T06:00:00+00:00",
+        "val_end": "2025-07-01T00:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 5,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)",
+        "symbol": "BTCUSDT",
+        "bars": 3282,
+        "trades": 59,
+        "win_rate": 0.3898305084745763,
+        "expectancy": -0.0016715773910719134,
+        "profit_factor": 0.4743829688395829,
+        "payoff": 0.7425124729663037,
+        "max_dd": 0.13511686973436088,
+        "sharpe": -2.8773517595300593,
+        "calmar": -1.7398757679817192,
+        "final_equity": 0.9045327858632675,
+        "total_return": -0.09546721413673254,
+        "funding_paid": 0.0004484700000000001
+      },
+      {
+        "fold": 4,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2025-02-04T06:00:00+00:00",
+        "val_start": "2025-02-14T06:00:00+00:00",
+        "val_end": "2025-07-01T00:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 5,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)",
+        "symbol": "ETHUSDT",
+        "bars": 3282,
+        "trades": 52,
+        "win_rate": 0.4230769230769231,
+        "expectancy": -0.0008192069724589826,
+        "profit_factor": 0.8428200281065349,
+        "payoff": 1.149300038327093,
+        "max_dd": 0.08181405604485181,
+        "sharpe": -0.6732027235562937,
+        "calmar": -1.458059430549876,
+        "final_equity": 0.953554308340462,
+        "total_return": -0.046445691659538046,
+        "funding_paid": 0.00022921000000000004
+      }
+    ],
+    "folds": [
+      {
+        "fold": 1,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2023-12-22T00:00:00+00:00",
+        "val_start": "2024-01-01T00:00:00+00:00",
+        "val_end": "2024-05-16T18:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 5,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)"
+      },
+      {
+        "fold": 2,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2024-05-06T18:00:00+00:00",
+        "val_start": "2024-05-16T18:00:00+00:00",
+        "val_end": "2024-09-30T12:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 5,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)"
+      },
+      {
+        "fold": 3,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2024-09-20T12:00:00+00:00",
+        "val_start": "2024-09-30T12:00:00+00:00",
+        "val_end": "2025-02-14T06:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 5,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)"
+      },
+      {
+        "fold": 4,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2025-02-04T06:00:00+00:00",
+        "val_start": "2025-02-14T06:00:00+00:00",
+        "val_end": "2025-07-01T00:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 5,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)"
+      }
+    ],
+    "mc": {
+      "n_resamples": 1000,
+      "median_final_equity": 0.4975160681157738,
+      "p5_final_equity": 0.348647483979327,
+      "p95_final_equity": 0.7028857087934384,
+      "median_max_dd": 0.5284667736594522,
+      "p5_max_dd": 0.35326408771904017,
+      "p95_max_dd": 0.6595590262541754,
+      "frac_profitable": 0.0
+    },
+    "stab": {
+      "grid_size": 29,
+      "profitable_count": 0,
+      "fraction_evaluated": 1.0,
+      "failures": 0,
+      "frac_profitable": 0.0,
+      "grid_factor": 0.2,
+      "params_perturbed": 14,
+      "description": "\u00b120% perturbation over 14 params (2 points each + base); surface narrow spike"
+    },
+    "stab_oos": {
+      "grid_size": 29,
+      "profitable_count": 0,
+      "fraction_evaluated": 1.0,
+      "failures": 0,
+      "frac_profitable": 0.0,
+      "grid_factor": 0.2,
+      "params_perturbed": 14,
+      "description": "\u00b120% perturbation over 14 params (2 points each + base); surface narrow spike"
+    },
+    "stress": {
+      "1x": {
+        "scale": 1.0,
+        "one_way_bps": 8.5,
+        "final_equity": 0.41804642735292635,
+        "total_return": -0.5819535726470737,
+        "trades": 574,
+        "expectancy": -0.001463196186752616,
+        "funding_paid": 0.0017676700000000003,
+        "profitable": false
+      },
+      "2x": {
+        "scale": 2.0,
+        "one_way_bps": 17.0,
+        "final_equity": 0.15736165704285912,
+        "total_return": -0.8426383429571409,
+        "trades": 574,
+        "expectancy": -0.0031614301955538012,
+        "funding_paid": 0.0017676700000000003,
+        "profitable": false
+      }
+    },
+    "stress_oos": {
+      "1x": {
+        "scale": 1.0,
+        "one_way_bps": 8.5,
+        "portfolio_final_equity": 0.7244335246040223,
+        "portfolio_profitable": false,
+        "per_symbol": {
+          "BTCUSDT": {
+            "final_equity": 0.679410386559152,
+            "total_return": -0.320589613440848,
+            "trades": 248,
+            "expectancy": -0.0015268669833869712,
+            "funding_paid": 0.0012924600000000003,
+            "profitable": false
+          },
+          "ETHUSDT": {
+            "final_equity": 0.7694566626488926,
+            "total_return": -0.23054333735110744,
+            "trades": 232,
+            "expectancy": -0.001050240977151918,
+            "funding_paid": 0.0006559400000000001,
+            "profitable": false
+          }
+        }
+      },
+      "2x": {
+        "scale": 2.0,
+        "one_way_bps": 17.0,
+        "portfolio_final_equity": 0.4819337033167733,
+        "portfolio_profitable": false,
+        "per_symbol": {
+          "BTCUSDT": {
+            "final_equity": 0.4454509285701349,
+            "total_return": -0.5545490714298651,
+            "trades": 248,
+            "expectancy": -0.0032249927058317657,
+            "funding_paid": 0.0012924600000000003,
+            "profitable": false
+          },
+          "ETHUSDT": {
+            "final_equity": 0.5184164780634117,
+            "total_return": -0.48158352193658827,
+            "trades": 232,
+            "expectancy": -0.0027491773081693384,
+            "funding_paid": 0.0006559400000000001,
+            "profitable": false
+          }
+        }
+      }
+    },
+    "monthly": {
+      "bucketing": "calendar month (UTC) of trade exit/realisation time",
+      "months": [
+        {
+          "month": "2024-01",
+          "trades": 33,
+          "win_rate": 0.36363636363636365,
+          "expectancy": -0.0010408660776746047,
+          "net_return": -0.034348580563261955,
+          "positive_expectancy": false
+        },
+        {
+          "month": "2024-02",
+          "trades": 37,
+          "win_rate": 0.35135135135135137,
+          "expectancy": -0.002715287784468963,
+          "net_return": -0.10046564802535163,
+          "positive_expectancy": false
+        },
+        {
+          "month": "2024-03",
+          "trades": 33,
+          "win_rate": 0.36363636363636365,
+          "expectancy": -0.0012695224799243404,
+          "net_return": -0.04189424183750323,
+          "positive_expectancy": false
+        },
+        {
+          "month": "2024-04",
+          "trades": 23,
+          "win_rate": 0.391304347826087,
+          "expectancy": -0.0052321966285535405,
+          "net_return": -0.12034052245673144,
+          "positive_expectancy": false
+        },
+        {
+          "month": "2024-05",
+          "trades": 17,
+          "win_rate": 0.4117647058823529,
+          "expectancy": 0.0011881111549179623,
+          "net_return": 0.02019788963360536,
+          "positive_expectancy": true
+        },
+        {
+          "month": "2024-06",
+          "trades": 24,
+          "win_rate": 0.4166666666666667,
+          "expectancy": -0.0006172955736350599,
+          "net_return": -0.014815093767241438,
+          "positive_expectancy": false
+        },
+        {
+          "month": "2024-07",
+          "trades": 31,
+          "win_rate": 0.41935483870967744,
+          "expectancy": -0.001712674075874427,
+          "net_return": -0.05309289635210723,
+          "positive_expectancy": false
+        },
+        {
+          "month": "2024-08",
+          "trades": 32,
+          "win_rate": 0.53125,
+          "expectancy": 0.00016387964668332367,
+          "net_return": 0.005244148693866357,
+          "positive_expectancy": true
+        },
+        {
+          "month": "2024-09",
+          "trades": 23,
+          "win_rate": 0.5652173913043478,
+          "expectancy": -0.001639522182553496,
+          "net_return": -0.03770901019873041,
+          "positive_expectancy": false
+        },
+        {
+          "month": "2024-10",
+          "trades": 33,
+          "win_rate": 0.30303030303030304,
+          "expectancy": -0.0021080385531947366,
+          "net_return": -0.0695652722554263,
+          "positive_expectancy": false
+        },
+        {
+          "month": "2024-11",
+          "trades": 32,
+          "win_rate": 0.34375,
+          "expectancy": -0.0038110518041297933,
+          "net_return": -0.12195365773215339,
+          "positive_expectancy": false
+        },
+        {
+          "month": "2024-12",
+          "trades": 15,
+          "win_rate": 0.5333333333333333,
+          "expectancy": 0.000232207525980573,
+          "net_return": 0.003483112889708595,
+          "positive_expectancy": true
+        },
+        {
+          "month": "2025-01",
+          "trades": 21,
+          "win_rate": 0.47619047619047616,
+          "expectancy": 0.001111400407076537,
+          "net_return": 0.023339408548607277,
+          "positive_expectancy": true
+        },
+        {
+          "month": "2025-02",
+          "trades": 18,
+          "win_rate": 0.5555555555555556,
+          "expectancy": 0.0007896030481870252,
+          "net_return": 0.014212854867366453,
+          "positive_expectancy": true
+        },
+        {
+          "month": "2025-03",
+          "trades": 32,
+          "win_rate": 0.40625,
+          "expectancy": -0.0020688455644907802,
+          "net_return": -0.06620305806370497,
+          "positive_expectancy": false
+        },
+        {
+          "month": "2025-04",
+          "trades": 26,
+          "win_rate": 0.34615384615384615,
+          "expectancy": -0.0024828688020682253,
+          "net_return": -0.06455458885377385,
+          "positive_expectancy": false
+        },
+        {
+          "month": "2025-05",
+          "trades": 28,
+          "win_rate": 0.39285714285714285,
+          "expectancy": -0.0009316677123617183,
+          "net_return": -0.026086695946128113,
+          "positive_expectancy": false
+        },
+        {
+          "month": "2025-06",
+          "trades": 16,
+          "win_rate": 0.4375,
+          "expectancy": 0.0013936981716468483,
+          "net_return": 0.022299170746349573,
+          "positive_expectancy": true
+        }
+      ],
+      "total_months": 18,
+      "positive_months": 6,
+      "frac_positive_expectancy": 0.3333333333333333
+    },
+    "per_symbol": {
+      "BTCUSDT": {
+        "trades": 246,
+        "win_rate": 0.3821138211382114,
+        "expectancy": -0.0015805206392072633,
+        "profit_factor": 0.5521374499518654,
+        "payoff": 0.8928180041774845,
+        "net_return": -0.3888080772449868,
+        "gross_win": 0.4793334478796283,
+        "gross_loss": 0.8681415251246151,
+        "trades_share": 0.5189873417721519,
+        "gross_share": 0.42181321399945215,
+        "final_equity": 0.672672256166502,
+        "total_return": -0.32732774383349805,
+        "max_drawdown": 0.3530647211008475,
+        "sharpe": -2.658426510755481,
+        "calmar": -0.6588181645562221
+      },
+      "ETHUSDT": {
+        "trades": 228,
+        "win_rate": 0.44298245614035087,
+        "expectancy": -0.0011993184360860683,
+        "profit_factor": 0.7420884098476711,
+        "payoff": 0.9331210698084577,
+        "net_return": -0.27344460342762356,
+        "gross_win": 0.7867815122972286,
+        "gross_loss": 1.0602261157248523,
+        "trades_share": 0.4810126582278481,
+        "gross_share": 0.5781867860005478,
+        "final_equity": 0.7480074589352462,
+        "total_return": -0.25199254106475377,
+        "max_drawdown": 0.2894781475862356,
+        "sharpe": -1.2068413787379295,
+        "calmar": -0.6088058362531101
+      }
+    },
+    "in_sample": {
+      "aggregate": {
+        "trades": 657,
+        "win_rate": 0.3850837138508371,
+        "expectancy": -0.001825091953290361,
+        "profit_factor": 0.6293712739859921,
+        "payoff": 1.0050039315823749,
+        "net_return": -1.1990854133117672,
+        "gross_win": 2.0361884042564045,
+        "gross_loss": 3.2352738175681717
+      },
+      "curve": {
+        "final_equity": 0.5395240635216666,
+        "total_return": -0.4604759364783334,
+        "max_drawdown": 0.4604759364783334,
+        "cagr": -0.2123916162739461,
+        "sharpe": -1.9570037735286827,
+        "calmar": -0.46124368169657803,
+        "bars": 22656
+      },
+      "max_dd": 0.4604759364783334,
+      "per_symbol": {
+        "BTCUSDT": {
+          "trades": 323,
+          "win_rate": 0.39628482972136225,
+          "expectancy": -0.001447100138650997,
+          "profit_factor": 0.6826757566509659,
+          "payoff": 1.040013848022956,
+          "net_return": -0.467413344784272,
+          "gross_win": 1.0055700612461034,
+          "gross_loss": 1.4729834060303753,
+          "trades_share": 0.4916286149162861,
+          "gross_share": 0.470183293169574,
+          "final_equity": 0.6115718322499264,
+          "total_return": -0.3884281677500736,
+          "max_drawdown": 0.3884281677500736,
+          "sharpe": -1.3751950712071905,
+          "calmar": -0.4460352063613509
+        },
+        "ETHUSDT": {
+          "trades": 334,
+          "win_rate": 0.37425149700598803,
+          "expectancy": -0.002190634935711064,
+          "profit_factor": 0.5848175398690224,
+          "payoff": 0.9778149266610053,
+          "net_return": -0.7316720685274953,
+          "gross_win": 1.0306183430103013,
+          "gross_loss": 1.7622904115377966,
+          "trades_share": 0.5083713850837138,
+          "gross_share": 0.529816706830426,
+          "final_equity": 0.4674762947934068,
+          "total_return": -0.5325237052065932,
+          "max_drawdown": 0.5455799830815522,
+          "sharpe": -1.7822904653976812,
+          "calmar": -0.46717876373419426
+        }
+      },
+      "per_symbol_raw": {
+        "BTCUSDT": {
+          "symbol": "BTCUSDT",
+          "bars": 22656,
+          "trades": 323,
+          "win_rate": 0.39628482972136225,
+          "expectancy": -0.001447100138650997,
+          "profit_factor": 0.6826757566509659,
+          "payoff": 1.040013848022956,
+          "max_drawdown": 0.3884281677500736,
+          "total_return": -0.3884281677500736,
+          "cagr": -0.1732526379589655,
+          "sharpe": -1.3751950712071905,
+          "calmar": -0.4460352063613509,
+          "exposure": 0.01933262711864407,
+          "avg_trade_bars": 1.3560371517027863,
+          "funding_paid": 0.00047521000000000016,
+          "turnover": 646.0,
+          "final_equity": 0.6115718322499264
+        },
+        "ETHUSDT": {
+          "symbol": "ETHUSDT",
+          "bars": 22656,
+          "trades": 334,
+          "win_rate": 0.37425149700598803,
+          "expectancy": -0.002190634935711064,
+          "profit_factor": 0.5848175398690224,
+          "payoff": 0.9778149266610053,
+          "max_drawdown": 0.5455799830815522,
+          "total_return": -0.5325237052065932,
+          "cagr": -0.25488338201416216,
+          "sharpe": -1.7822904653976812,
+          "calmar": -0.46717876373419426,
+          "exposure": 0.020038841807909605,
+          "avg_trade_bars": 1.3592814371257484,
+          "funding_paid": 0.0009739100000000001,
+          "turnover": 668.0,
+          "final_equity": 0.4674762947934068
+        }
+      },
+      "monthly": {
+        "bucketing": "calendar month (UTC) of trade exit/realisation time",
+        "months": [
+          {
+            "month": "2021-06",
+            "trades": 22,
+            "win_rate": 0.22727272727272727,
+            "expectancy": -0.006065915022278116,
+            "net_return": -0.13345013049011856,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2021-07",
+            "trades": 25,
+            "win_rate": 0.2,
+            "expectancy": -0.004842413666160295,
+            "net_return": -0.12106034165400736,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2021-08",
+            "trades": 16,
+            "win_rate": 0.1875,
+            "expectancy": -0.005985079582943316,
+            "net_return": -0.09576127332709305,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2021-09",
+            "trades": 27,
+            "win_rate": 0.4444444444444444,
+            "expectancy": -0.005156468719807173,
+            "net_return": -0.13922465543479368,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2021-10",
+            "trades": 21,
+            "win_rate": 0.38095238095238093,
+            "expectancy": -0.004978465735298841,
+            "net_return": -0.10454778044127566,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2021-11",
+            "trades": 16,
+            "win_rate": 0.3125,
+            "expectancy": -0.0028111176230005697,
+            "net_return": -0.044977881968009115,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2021-12",
+            "trades": 24,
+            "win_rate": 0.5,
+            "expectancy": 0.0028821642794482996,
+            "net_return": 0.06917194270675919,
+            "positive_expectancy": true
+          },
+          {
+            "month": "2022-01",
+            "trades": 22,
+            "win_rate": 0.36363636363636365,
+            "expectancy": -0.0028425360184557587,
+            "net_return": -0.06253579240602669,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2022-02",
+            "trades": 14,
+            "win_rate": 0.2857142857142857,
+            "expectancy": -0.0017370318977893112,
+            "net_return": -0.024318446569050356,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2022-03",
+            "trades": 25,
+            "win_rate": 0.28,
+            "expectancy": -0.00533974158479055,
+            "net_return": -0.13349353961976373,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2022-04",
+            "trades": 24,
+            "win_rate": 0.3333333333333333,
+            "expectancy": -0.0018873715346270868,
+            "net_return": -0.04529691683105008,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2022-05",
+            "trades": 29,
+            "win_rate": 0.4482758620689655,
+            "expectancy": -0.0012368999578221379,
+            "net_return": -0.035870098776842,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2022-06",
+            "trades": 25,
+            "win_rate": 0.48,
+            "expectancy": 0.0002523905094918621,
+            "net_return": 0.006309762737296554,
+            "positive_expectancy": true
+          },
+          {
+            "month": "2022-07",
+            "trades": 26,
+            "win_rate": 0.34615384615384615,
+            "expectancy": -0.007533073348237402,
+            "net_return": -0.19585990705417244,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2022-08",
+            "trades": 30,
+            "win_rate": 0.6666666666666666,
+            "expectancy": 0.00391037662763984,
+            "net_return": 0.11731129882919522,
+            "positive_expectancy": true
+          },
+          {
+            "month": "2022-09",
+            "trades": 18,
+            "win_rate": 0.3888888888888889,
+            "expectancy": -0.001828112048356762,
+            "net_return": -0.03290601687042172,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2022-10",
+            "trades": 22,
+            "win_rate": 0.3181818181818182,
+            "expectancy": 0.0010373433311128832,
+            "net_return": 0.02282155328448343,
+            "positive_expectancy": true
+          },
+          {
+            "month": "2022-11",
+            "trades": 28,
+            "win_rate": 0.5,
+            "expectancy": 0.0027400846949201135,
+            "net_return": 0.07672237145776317,
+            "positive_expectancy": true
+          },
+          {
+            "month": "2022-12",
+            "trades": 7,
+            "win_rate": 0.2857142857142857,
+            "expectancy": -0.004660674376499371,
+            "net_return": -0.0326247206354956,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2023-01",
+            "trades": 23,
+            "win_rate": 0.43478260869565216,
+            "expectancy": -0.004844695434392162,
+            "net_return": -0.11142799499101974,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2023-02",
+            "trades": 15,
+            "win_rate": 0.26666666666666666,
+            "expectancy": -5.115487532392216e-06,
+            "net_return": -7.673231298588323e-05,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2023-03",
+            "trades": 18,
+            "win_rate": 0.4444444444444444,
+            "expectancy": 0.004847992900751441,
+            "net_return": 0.08726387221352594,
+            "positive_expectancy": true
+          },
+          {
+            "month": "2023-04",
+            "trades": 18,
+            "win_rate": 0.5,
+            "expectancy": -0.002104926285560952,
+            "net_return": -0.03788867314009714,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2023-05",
+            "trades": 26,
+            "win_rate": 0.5,
+            "expectancy": 0.0001632074996321547,
+            "net_return": 0.004243394990436022,
+            "positive_expectancy": true
+          },
+          {
+            "month": "2023-06",
+            "trades": 18,
+            "win_rate": 0.5555555555555556,
+            "expectancy": 0.0025888787716037854,
+            "net_return": 0.046599817888868134,
+            "positive_expectancy": true
+          },
+          {
+            "month": "2023-07",
+            "trades": 14,
+            "win_rate": 0.35714285714285715,
+            "expectancy": -0.000711376710685179,
+            "net_return": -0.009959273949592506,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2023-08",
+            "trades": 16,
+            "win_rate": 0.1875,
+            "expectancy": -0.0035735648741077736,
+            "net_return": -0.05717703798572438,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2023-09",
+            "trades": 13,
+            "win_rate": 0.46153846153846156,
+            "expectancy": -7.55906804118437e-05,
+            "net_return": -0.000982678845353968,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2023-10",
+            "trades": 30,
+            "win_rate": 0.4,
+            "expectancy": -0.0024824719841353296,
+            "net_return": -0.07447415952405989,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2023-11",
+            "trades": 19,
+            "win_rate": 0.2631578947368421,
+            "expectancy": -0.002992600243570252,
+            "net_return": -0.056859404627834786,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2023-12",
+            "trades": 26,
+            "win_rate": 0.2692307692307692,
+            "expectancy": -0.0030290757678964097,
+            "net_return": -0.07875596996530665,
+            "positive_expectancy": false
+          }
+        ],
+        "total_months": 31,
+        "positive_months": 8,
+        "frac_positive_expectancy": 0.25806451612903225
+      },
+      "mc": {
+        "n_resamples": 1000,
+        "median_final_equity": 0.28458206205316383,
+        "p5_final_equity": 0.17127151640843716,
+        "p95_final_equity": 0.5017020382601809,
+        "median_max_dd": 0.7344434308763094,
+        "p5_max_dd": 0.5450964702347969,
+        "p95_max_dd": 0.8358781868086801,
+        "frac_profitable": 0.0
+      },
+      "stress": {
+        "1x": {
+          "scale": 1.0,
+          "one_way_bps": 8.5,
+          "portfolio_final_equity": 0.5395240635216666,
+          "portfolio_profitable": false,
+          "per_symbol": {
+            "BTCUSDT": {
+              "final_equity": 0.6115718322499264,
+              "total_return": -0.3884281677500736,
+              "trades": 323,
+              "expectancy": -0.001447100138650997,
+              "funding_paid": 0.00047521000000000016,
+              "profitable": false
+            },
+            "ETHUSDT": {
+              "final_equity": 0.4674762947934068,
+              "total_return": -0.5325237052065932,
+              "trades": 334,
+              "expectancy": -0.002190634935711064,
+              "funding_paid": 0.0009739100000000001,
+              "profitable": false
+            }
+          }
+        },
+        "2x": {
+          "scale": 2.0,
+          "one_way_bps": 17.0,
+          "portfolio_final_equity": 0.3088379424103105,
+          "portfolio_profitable": false,
+          "per_symbol": {
+            "BTCUSDT": {
+              "final_equity": 0.35291646564590085,
+              "total_return": -0.6470835343540992,
+              "trades": 323,
+              "expectancy": -0.0031453615223633385,
+              "funding_paid": 0.00047521000000000016,
+              "profitable": false
+            },
+            "ETHUSDT": {
+              "final_equity": 0.2647594191747202,
+              "total_return": -0.7352405808252798,
+              "trades": 334,
+              "expectancy": -0.0038876317730649015,
+              "funding_paid": 0.0009739100000000001,
+              "profitable": false
+            }
+          }
+        }
+      },
+      "criteria": {
+        "trades>=200": {
+          "value": 657,
+          "threshold": 200,
+          "pass": true
+        },
+        "regimes>=2": {
+          "value": true,
+          "threshold": "trending and range-bound each >=10% of OOS bars",
+          "pass": true
+        },
+        "expectancy>0": {
+          "value": -0.001825091953290361,
+          "threshold": 0.0,
+          "pass": false
+        },
+        "profit_factor>=1.3": {
+          "value": 0.6293712739859921,
+          "threshold": 1.3,
+          "pass": false
+        },
+        "payoff>=0.8": {
+          "value": 1.0050039315823749,
+          "threshold": 0.8,
+          "pass": true
+        },
+        "maxDD<=20%": {
+          "value": 46.04759364783334,
+          "threshold": 20.0,
+          "pass": false
+        },
+        "calmar>=0.5": {
+          "value": -0.46124368169657803,
+          "threshold": 0.5,
+          "pass": false
+        },
+        "MC>=95% profitable": {
+          "value": 0.0,
+          "threshold": 95.0,
+          "pass": false
+        },
+        "stability>=80% profitable": {
+          "value": 0.0,
+          "threshold": 80.0,
+          "pass": false
+        },
+        "2x fee/slippage profitable": {
+          "value": false,
+          "threshold": true,
+          "pass": false
+        },
+        ">=70% positive monthly": {
+          "value": 25.806451612903224,
+          "threshold": 70.0,
+          "pass": false
+        }
+      },
+      "failed_criteria": [
+        "expectancy>0",
+        "profit_factor>=1.3",
+        "maxDD<=20%",
+        "calmar>=0.5",
+        "MC>=95% profitable",
+        "stability>=80% profitable",
+        "2x fee/slippage profitable",
+        ">=70% positive monthly"
+      ],
+      "verdict": "FAIL \u2014 failed on expectancy>0, profit_factor>=1.3, maxDD<=20%, calmar>=0.5, MC>=95% profitable, stability>=80% profitable, 2x fee/slippage profitable, >=70% positive monthly",
+      "gating": false,
+      "max_holding_bars": 5,
+      "trades_total": 657,
+      "stab": {
+        "grid_size": 29,
+        "profitable_count": 0,
+        "fraction_evaluated": 1.0,
+        "failures": 0,
+        "frac_profitable": 0.0,
+        "grid_factor": 0.2,
+        "params_perturbed": 14,
+        "description": "\u00b120% perturbation over 14 params (2 points each + base); surface narrow spike"
+      }
+    },
+    "regimes_ok": true,
+    "audit": [
+      {
+        "shortcut": "lookahead",
+        "tested_how": "truncated all bars after the cutoff and compared every signal up to the cutoff (bar 17991); repeated on a wrapped copy that uses the next bar's clean target",
+        "result": "clean",
+        "evidence": {
+          "result": "clean",
+          "clean_candidate": {
+            "cutoff": 17991,
+            "target_mismatches": 0,
+            "first_target_mismatch_bar": null,
+            "family_mismatches": {
+              "regime_classifier_long": 0,
+              "regime_classifier_short": 0,
+              "trend_signal_long": 0,
+              "trend_signal_short": 0,
+              "reversion_signal_long": 0,
+              "reversion_signal_short": 0,
+              "momentum_long": 0,
+              "momentum_short": 0
+            },
+            "past_equal": true
+          },
+          "injected_candidate": {
+            "cutoff": 17991,
+            "target_mismatches": 1,
+            "first_target_mismatch_bar": 17991,
+            "family_mismatches": {
+              "regime_classifier_long": 1,
+              "regime_classifier_short": 1,
+              "trend_signal_long": 1,
+              "trend_signal_short": 0,
+              "reversion_signal_long": 0,
+              "reversion_signal_short": 0,
+              "momentum_long": 1,
+              "momentum_short": 0
+            },
+            "past_equal": false
+          },
+          "injection_caught": true,
+          "tested_how": "truncated all bars after the cutoff and compared every signal up to the cutoff (bar 17991); repeated on a wrapped copy that uses the next bar's clean target"
+        }
+      },
+      {
+        "shortcut": "survivorship bias",
+        "tested_how": "evaluated the complete fixed stored universe for the slice (BTCUSDT, ETHUSDT); coverage is recorded below. No delisted-pair history exists in this dataset, so a true delisting test is outside the data's scope.",
+        "result": "clean",
+        "evidence": {
+          "result": "clean",
+          "tested_how": "evaluated the complete fixed stored universe for the slice (BTCUSDT, ETHUSDT); coverage is recorded below. No delisted-pair history exists in this dataset, so a true delisting test is outside the data's scope.",
+          "coverage": {
+            "BTCUSDT": {
+              "bars": 35784,
+              "first_open_time_ms": 1622505600000,
+              "last_open_time_ms": 1751324400000
+            },
+            "ETHUSDT": {
+              "bars": 35784,
+              "first_open_time_ms": 1622505600000,
+              "last_open_time_ms": 1751324400000
+            }
+          }
+        }
+      },
+      {
+        "shortcut": "funding omission on perps",
+        "tested_how": "ran identical signals on the full train+validation series with charge_funding=True vs False; a non-zero equity difference is evidence that historical funding is actually charged",
+        "result": "clean",
+        "evidence": {
+          "result": "clean",
+          "default_charge_funding": true,
+          "tested_how": "ran identical signals on the full train+validation series with charge_funding=True vs False; a non-zero equity difference is evidence that historical funding is actually charged",
+          "per_symbol": {
+            "BTCUSDT": {
+              "final_equity_funding_on": 0.41804642735292635,
+              "final_equity_funding_off": 0.41878649064441786,
+              "difference": -0.0007400632914915106,
+              "funding_paid": 0.0017676700000000003,
+              "trades": 574
+            },
+            "ETHUSDT": {
+              "final_equity_funding_on": 0.35486947742765756,
+              "final_equity_funding_off": 0.35544904156517365,
+              "difference": -0.0005795641375160865,
+              "funding_paid": 0.0016298499999999993,
+              "trades": 568
+            }
+          }
+        }
+      },
+      {
+        "shortcut": "single-pair concentration",
+        "tested_how": "reported real per-symbol OOS trade and gross-PnL shares; flag if any pair has <20% of trades, zero trades, or >80% of gross PnL",
+        "result": "clean",
+        "evidence": {
+          "result": "clean",
+          "tested_how": "reported real per-symbol OOS trade and gross-PnL shares; flag if any pair has <20% of trades, zero trades, or >80% of gross PnL",
+          "shares": {
+            "BTCUSDT": {
+              "trades": 246,
+              "trades_share": 0.5189873417721519,
+              "gross_share": 0.42181321399945215,
+              "net_return": -0.3888080772449868
+            },
+            "ETHUSDT": {
+              "trades": 228,
+              "trades_share": 0.4810126582278481,
+              "gross_share": 0.5781867860005478,
+              "net_return": -0.27344460342762356
+            }
+          }
+        }
+      }
+    ]
+  },
+  "asym-trend": {
+    "cand": "asym-trend",
+    "params": {
+      "donchian_n": 72,
+      "sma_fast": 20,
+      "sma_mid": 50,
+      "sma_slow": 100,
+      "roc_n": 12,
+      "atr_n": 14,
+      "atr_stop_mult": 1.5,
+      "trail_mult": 2.5,
+      "volume_n": 24,
+      "vol_mult": 1.05,
+      "min_mom": 0.01
+    },
+    "trades_oos": 202,
+    "win_rate": 0.3564356435643564,
+    "expectancy": -0.00030154124376221094,
+    "profit_factor": 0.977497985371263,
+    "payoff": 1.764926918031447,
+    "max_dd": 0.2464314483612976,
+    "max_dd_convention": "concatenated equal-weight OOS equity curve (folds chained multiplicatively, symbols averaged)",
+    "median_fold_max_dd": 0.18196894697558574,
+    "worst_fold_max_dd": 0.26918835539139707,
+    "sharpe": -0.10699164399523348,
+    "calmar": -0.24491806474352937,
+    "final_equity": 0.9109826878032916,
+    "total_return": -0.08901731219670839,
+    "mc_prof": 34.699999999999996,
+    "stress2x": false,
+    "verdict": "FAIL \u2014 failed on expectancy>0, profit_factor>=1.3, maxDD<=20%, calmar>=0.5, MC>=95% profitable, stability>=80% profitable, 2x fee/slippage profitable, >=70% positive monthly",
+    "failed_criteria": [
+      "expectancy>0",
+      "profit_factor>=1.3",
+      "maxDD<=20%",
+      "calmar>=0.5",
+      "MC>=95% profitable",
+      "stability>=80% profitable",
+      "2x fee/slippage profitable",
+      ">=70% positive monthly"
+    ],
+    "criteria": {
+      "trades>=200": {
+        "value": 202,
+        "threshold": 200,
+        "pass": true
+      },
+      "regimes>=2": {
+        "value": true,
+        "threshold": "trending and range-bound each >=10% of OOS bars",
+        "pass": true
+      },
+      "expectancy>0": {
+        "value": -0.00030154124376221094,
+        "threshold": 0.0,
+        "pass": false
+      },
+      "profit_factor>=1.3": {
+        "value": 0.977497985371263,
+        "threshold": 1.3,
+        "pass": false
+      },
+      "payoff>=0.8": {
+        "value": 1.764926918031447,
+        "threshold": 0.8,
+        "pass": true
+      },
+      "maxDD<=20%": {
+        "value": 24.64314483612976,
+        "threshold": 20.0,
+        "pass": false
+      },
+      "calmar>=0.5": {
+        "value": -0.24491806474352937,
+        "threshold": 0.5,
+        "pass": false
+      },
+      "MC>=95% profitable": {
+        "value": 34.699999999999996,
+        "threshold": 95.0,
+        "pass": false
+      },
+      "stability>=80% profitable": {
+        "value": 73.91304347826086,
+        "threshold": 80.0,
+        "pass": false
+      },
+      "2x fee/slippage profitable": {
+        "value": false,
+        "threshold": true,
+        "pass": false
+      },
+      ">=70% positive monthly": {
+        "value": 38.88888888888889,
+        "threshold": 70.0,
+        "pass": false
+      }
+    },
+    "fold_results": [
+      {
+        "fold": 1,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2023-12-22T00:00:00+00:00",
+        "val_start": "2024-01-01T00:00:00+00:00",
+        "val_end": "2024-05-16T18:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 219,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)",
+        "symbol": "BTCUSDT",
+        "bars": 3282,
+        "trades": 25,
+        "win_rate": 0.28,
+        "expectancy": -0.00622593231876293,
+        "profit_factor": 0.6300615430086778,
+        "payoff": 1.6201582534508858,
+        "max_dd": 0.23803228574829682,
+        "sharpe": -1.1887661414340445,
+        "calmar": -1.534836874466805,
+        "final_equity": 0.8434726305903995,
+        "total_return": -0.15652736940960055,
+        "funding_paid": 0.0879560800000005
+      },
+      {
+        "fold": 1,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2023-12-22T00:00:00+00:00",
+        "val_start": "2024-01-01T00:00:00+00:00",
+        "val_end": "2024-05-16T18:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 219,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)",
+        "symbol": "ETHUSDT",
+        "bars": 3282,
+        "trades": 25,
+        "win_rate": 0.36,
+        "expectancy": 0.0023223096598350423,
+        "profit_factor": 1.1793440920737335,
+        "payoff": 2.0966117192421927,
+        "max_dd": 0.1714455873237163,
+        "sharpe": 0.5196836977578866,
+        "calmar": 0.6991479738666652,
+        "final_equity": 1.0432966250753573,
+        "total_return": 0.04329662507535725,
+        "funding_paid": 0.010609430000000001
+      },
+      {
+        "fold": 2,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2024-05-06T18:00:00+00:00",
+        "val_start": "2024-05-16T18:00:00+00:00",
+        "val_end": "2024-09-30T12:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 219,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)",
+        "symbol": "BTCUSDT",
+        "bars": 3282,
+        "trades": 19,
+        "win_rate": 0.47368421052631576,
+        "expectancy": 0.009565116215657523,
+        "profit_factor": 2.3477211918238474,
+        "payoff": 2.608579102026497,
+        "max_dd": 0.09366496156592952,
+        "sharpe": 1.9242716358313672,
+        "calmar": 6.16839445154962,
+        "final_equity": 1.1861701634126323,
+        "total_return": 0.18617016341263226,
+        "funding_paid": 0.0028356799999999993
+      },
+      {
+        "fold": 2,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2024-05-06T18:00:00+00:00",
+        "val_start": "2024-05-16T18:00:00+00:00",
+        "val_end": "2024-09-30T12:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 219,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)",
+        "symbol": "ETHUSDT",
+        "bars": 3282,
+        "trades": 24,
+        "win_rate": 0.4583333333333333,
+        "expectancy": 0.005645358418797282,
+        "profit_factor": 1.4446591810127776,
+        "payoff": 1.7073244866514643,
+        "max_dd": 0.1286828473429118,
+        "sharpe": 1.0446855829446877,
+        "calmar": 2.859735678310363,
+        "final_equity": 1.1244772067703745,
+        "total_return": 0.12447720677037455,
+        "funding_paid": 0.00179925
+      },
+      {
+        "fold": 3,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2024-09-20T12:00:00+00:00",
+        "val_start": "2024-09-30T12:00:00+00:00",
+        "val_end": "2025-02-14T06:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 219,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)",
+        "symbol": "BTCUSDT",
+        "bars": 3282,
+        "trades": 25,
+        "win_rate": 0.4,
+        "expectancy": -0.0016041037970190076,
+        "profit_factor": 0.8759944451617936,
+        "payoff": 1.3139916677426902,
+        "max_dd": 0.1924923066274552,
+        "sharpe": -0.3456389613343244,
+        "calmar": -0.6591818241905056,
+        "final_equity": 0.9504661043624325,
+        "total_return": -0.04953389563756749,
+        "funding_paid": 0.011458749999999998
+      },
+      {
+        "fold": 3,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2024-09-20T12:00:00+00:00",
+        "val_start": "2024-09-30T12:00:00+00:00",
+        "val_end": "2025-02-14T06:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 219,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)",
+        "symbol": "ETHUSDT",
+        "bars": 3282,
+        "trades": 32,
+        "win_rate": 0.34375,
+        "expectancy": -0.004368283941411866,
+        "profit_factor": 0.7294608242952962,
+        "payoff": 1.3926070282001108,
+        "max_dd": 0.26918835539139707,
+        "sharpe": -1.2062824141150104,
+        "calmar": -1.305457230326142,
+        "final_equity": 0.8503554141066372,
+        "total_return": -0.14964458589336282,
+        "funding_paid": 0.009553359999999999
+      },
+      {
+        "fold": 4,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2025-02-04T06:00:00+00:00",
+        "val_start": "2025-02-14T06:00:00+00:00",
+        "val_end": "2025-07-01T00:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 219,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)",
+        "symbol": "BTCUSDT",
+        "bars": 3282,
+        "trades": 24,
+        "win_rate": 0.2916666666666667,
+        "expectancy": -0.002828619227925632,
+        "profit_factor": 0.7061179401726517,
+        "payoff": 1.7148578547050113,
+        "max_dd": 0.09450482111527037,
+        "sharpe": -0.641981060870514,
+        "calmar": -1.8753016912424691,
+        "final_equity": 0.9295679386154848,
+        "total_return": -0.07043206138451519,
+        "funding_paid": 0.0023288799999999993
+      },
+      {
+        "fold": 4,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2025-02-04T06:00:00+00:00",
+        "val_start": "2025-02-14T06:00:00+00:00",
+        "val_end": "2025-07-01T00:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 219,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)",
+        "symbol": "ETHUSDT",
+        "bars": 3282,
+        "trades": 28,
+        "win_rate": 0.2857142857142857,
+        "expectancy": -0.0011704297283759674,
+        "profit_factor": 0.9274681657012328,
+        "payoff": 2.318670414253082,
+        "max_dd": 0.20218520464611378,
+        "sharpe": -0.2640768407948411,
+        "calmar": -0.7504420645959543,
+        "final_equity": 0.9402501708217347,
+        "total_return": -0.059749829178265323,
+        "funding_paid": 0.0029275
+      }
+    ],
+    "folds": [
+      {
+        "fold": 1,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2023-12-22T00:00:00+00:00",
+        "val_start": "2024-01-01T00:00:00+00:00",
+        "val_end": "2024-05-16T18:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 219,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)"
+      },
+      {
+        "fold": 2,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2024-05-06T18:00:00+00:00",
+        "val_start": "2024-05-16T18:00:00+00:00",
+        "val_end": "2024-09-30T12:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 219,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)"
+      },
+      {
+        "fold": 3,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2024-09-20T12:00:00+00:00",
+        "val_start": "2024-09-30T12:00:00+00:00",
+        "val_end": "2025-02-14T06:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 219,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)"
+      },
+      {
+        "fold": 4,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2025-02-04T06:00:00+00:00",
+        "val_start": "2025-02-14T06:00:00+00:00",
+        "val_end": "2025-07-01T00:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 219,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)"
+      }
+    ],
+    "mc": {
+      "n_resamples": 1000,
+      "median_final_equity": 0.8251993133808784,
+      "p5_final_equity": 0.3846807727692013,
+      "p95_final_equity": 1.9785374152719704,
+      "median_max_dd": 0.4649878014142808,
+      "p5_max_dd": 0.25200691303538636,
+      "p95_max_dd": 0.6836652299924941,
+      "frac_profitable": 0.347
+    },
+    "stab": {
+      "grid_size": 23,
+      "profitable_count": 17,
+      "fraction_evaluated": 1.0,
+      "failures": 0,
+      "frac_profitable": 0.7391304347826086,
+      "grid_factor": 0.2,
+      "params_perturbed": 11,
+      "description": "\u00b120% perturbation over 11 params (2 points each + base); surface narrow spike"
+    },
+    "stab_oos": {
+      "grid_size": 23,
+      "profitable_count": 3,
+      "fraction_evaluated": 1.0,
+      "failures": 0,
+      "frac_profitable": 0.13043478260869565,
+      "grid_factor": 0.2,
+      "params_perturbed": 11,
+      "description": "\u00b120% perturbation over 11 params (2 points each + base); surface narrow spike"
+    },
+    "stress": {
+      "1x": {
+        "scale": 1.0,
+        "one_way_bps": 8.5,
+        "final_equity": 1.062903897578304,
+        "total_return": 0.06290389757830406,
+        "trades": 239,
+        "expectancy": 0.0010872680162746365,
+        "funding_paid": 0.013611799999999986,
+        "profitable": true
+      },
+      "2x": {
+        "scale": 2.0,
+        "one_way_bps": 17.0,
+        "final_equity": 0.7076440755014171,
+        "total_return": -0.29235592449858294,
+        "trades": 239,
+        "expectancy": -0.0006153036243807464,
+        "funding_paid": 0.013611799999999986,
+        "profitable": false
+      }
+    },
+    "stress_oos": {
+      "1x": {
+        "scale": 1.0,
+        "one_way_bps": 8.5,
+        "portfolio_final_equity": 0.9517365579892216,
+        "portfolio_profitable": false,
+        "per_symbol": {
+          "BTCUSDT": {
+            "final_equity": 0.9507023335104461,
+            "total_return": -0.049297666489553915,
+            "trades": 96,
+            "expectancy": -0.00011127645434521928,
+            "funding_paid": 0.027895440000000004,
+            "profitable": false
+          },
+          "ETHUSDT": {
+            "final_equity": 0.9527707824679972,
+            "total_return": -0.04722921753200282,
+            "trades": 112,
+            "expectancy": 0.0003558861032961858,
+            "funding_paid": 0.02555537,
+            "profitable": false
+          }
+        }
+      },
+      "2x": {
+        "scale": 2.0,
+        "one_way_bps": 17.0,
+        "portfolio_final_equity": 0.7973872695455088,
+        "portfolio_profitable": false,
+        "per_symbol": {
+          "BTCUSDT": {
+            "final_equity": 0.8073785605502909,
+            "total_return": -0.1926214394497091,
+            "trades": 96,
+            "expectancy": -0.001811809703452789,
+            "funding_paid": 0.027895440000000004,
+            "profitable": false
+          },
+          "ETHUSDT": {
+            "final_equity": 0.7873959785407266,
+            "total_return": -0.21260402145927337,
+            "trades": 112,
+            "expectancy": -0.0013454416596840849,
+            "funding_paid": 0.02555537,
+            "profitable": false
+          }
+        }
+      }
+    },
+    "monthly": {
+      "bucketing": "calendar month (UTC) of trade exit/realisation time",
+      "months": [
+        {
+          "month": "2024-01",
+          "trades": 12,
+          "win_rate": 0.3333333333333333,
+          "expectancy": -0.005723714857261465,
+          "net_return": -0.06868457828713759,
+          "positive_expectancy": false
+        },
+        {
+          "month": "2024-02",
+          "trades": 9,
+          "win_rate": 0.5555555555555556,
+          "expectancy": 0.03036390956377477,
+          "net_return": 0.27327518607397294,
+          "positive_expectancy": true
+        },
+        {
+          "month": "2024-03",
+          "trades": 10,
+          "win_rate": 0.4,
+          "expectancy": -3.719355278095637e-05,
+          "net_return": -0.00037193552780956374,
+          "positive_expectancy": false
+        },
+        {
+          "month": "2024-04",
+          "trades": 11,
+          "win_rate": 0.18181818181818182,
+          "expectancy": -0.013546370715753537,
+          "net_return": -0.1490100778732889,
+          "positive_expectancy": false
+        },
+        {
+          "month": "2024-05",
+          "trades": 11,
+          "win_rate": 0.09090909090909091,
+          "expectancy": -0.0201054885391409,
+          "net_return": -0.22116037393054988,
+          "positive_expectancy": false
+        },
+        {
+          "month": "2024-06",
+          "trades": 8,
+          "win_rate": 0.375,
+          "expectancy": -0.0016568590817770262,
+          "net_return": -0.01325487265421621,
+          "positive_expectancy": false
+        },
+        {
+          "month": "2024-07",
+          "trades": 11,
+          "win_rate": 0.45454545454545453,
+          "expectancy": 0.012446445707772242,
+          "net_return": 0.13691090278549467,
+          "positive_expectancy": true
+        },
+        {
+          "month": "2024-08",
+          "trades": 11,
+          "win_rate": 0.7272727272727273,
+          "expectancy": 0.026404606984081546,
+          "net_return": 0.290450676824897,
+          "positive_expectancy": true
+        },
+        {
+          "month": "2024-09",
+          "trades": 10,
+          "win_rate": 0.4,
+          "expectancy": -0.0028519683735931944,
+          "net_return": -0.028519683735931944,
+          "positive_expectancy": false
+        },
+        {
+          "month": "2024-10",
+          "trades": 13,
+          "win_rate": 0.5384615384615384,
+          "expectancy": -0.000957764688932033,
+          "net_return": -0.01245094095611643,
+          "positive_expectancy": false
+        },
+        {
+          "month": "2024-11",
+          "trades": 14,
+          "win_rate": 0.42857142857142855,
+          "expectancy": 0.005006784047423741,
+          "net_return": 0.07009497666393238,
+          "positive_expectancy": true
+        },
+        {
+          "month": "2024-12",
+          "trades": 13,
+          "win_rate": 0.15384615384615385,
+          "expectancy": -0.018973140949331172,
+          "net_return": -0.24665083234130525,
+          "positive_expectancy": false
+        },
+        {
+          "month": "2025-01",
+          "trades": 13,
+          "win_rate": 0.3076923076923077,
+          "expectancy": -0.00826527961436123,
+          "net_return": -0.10744863498669599,
+          "positive_expectancy": false
+        },
+        {
+          "month": "2025-02",
+          "trades": 12,
+          "win_rate": 0.16666666666666666,
+          "expectancy": -0.0045887857456313646,
+          "net_return": -0.05506542894757638,
+          "positive_expectancy": false
+        },
+        {
+          "month": "2025-03",
+          "trades": 10,
+          "win_rate": 0.5,
+          "expectancy": 0.010584275516231667,
+          "net_return": 0.10584275516231667,
+          "positive_expectancy": true
+        },
+        {
+          "month": "2025-04",
+          "trades": 10,
+          "win_rate": 0.4,
+          "expectancy": 0.0004507023751899042,
+          "net_return": 0.004507023751899042,
+          "positive_expectancy": true
+        },
+        {
+          "month": "2025-05",
+          "trades": 13,
+          "win_rate": 0.15384615384615385,
+          "expectancy": 0.0009676316603865177,
+          "net_return": 0.01257921158502473,
+          "positive_expectancy": true
+        },
+        {
+          "month": "2025-06",
+          "trades": 11,
+          "win_rate": 0.36363636363636365,
+          "expectancy": -0.004723154986079629,
+          "net_return": -0.05195470484687592,
+          "positive_expectancy": false
+        }
+      ],
+      "total_months": 18,
+      "positive_months": 7,
+      "frac_positive_expectancy": 0.3888888888888889
+    },
+    "per_symbol": {
+      "BTCUSDT": {
+        "trades": 93,
+        "win_rate": 0.3548387096774194,
+        "expectancy": -0.0008806511426588243,
+        "profit_factor": 0.9262145690427662,
+        "payoff": 1.6840264891686658,
+        "net_return": -0.08190055626727066,
+        "gross_win": 1.0280822032661192,
+        "gross_loss": 1.10998275953339,
+        "trades_share": 0.4603960396039604,
+        "gross_share": 0.3994184834209698,
+        "final_equity": 0.8839664059442749,
+        "total_return": -0.11603359405572511,
+        "max_drawdown": 0.2614155719856833,
+        "sharpe": -0.15141700853257112,
+        "calmar": -0.3024137226653593
+      },
+      "ETHUSDT": {
+        "trades": 109,
+        "win_rate": 0.3577981651376147,
+        "expectancy": 0.00019256169749820226,
+        "profit_factor": 1.0131433600784763,
+        "payoff": 1.8184624411664958,
+        "net_return": 0.020989225027304048,
+        "gross_win": 1.6179343670595747,
+        "gross_loss": 1.5969451420322711,
+        "trades_share": 0.5396039603960396,
+        "gross_share": 0.6005815165790301,
+        "final_equity": 0.9379989696623083,
+        "total_return": -0.062001030337691665,
+        "max_drawdown": 0.2981260521406748,
+        "sharpe": 0.03993704175823593,
+        "calmar": -0.14033917376783597
+      }
+    },
+    "in_sample": {
+      "aggregate": {
+        "trades": 324,
+        "win_rate": 0.32098765432098764,
+        "expectancy": -0.0012509631128445077,
+        "profit_factor": 0.9251730421720061,
+        "payoff": 1.9570968199792436,
+        "net_return": -0.4053120485616205,
+        "gross_win": 5.0113460694032845,
+        "gross_loss": 5.416658117964905
+      },
+      "curve": {
+        "final_equity": 0.7636958219383678,
+        "total_return": -0.23630417806163218,
+        "max_drawdown": 0.47457064869249455,
+        "cagr": -0.09905169113985213,
+        "sharpe": -0.18306158800069236,
+        "calmar": -0.20871853624481992,
+        "bars": 22656
+      },
+      "max_dd": 0.47457064869249455,
+      "per_symbol": {
+        "BTCUSDT": {
+          "trades": 142,
+          "win_rate": 0.33098591549295775,
+          "expectancy": 0.0016577703884018526,
+          "profit_factor": 1.10732507341189,
+          "payoff": 2.2382102547687137,
+          "net_return": 0.23540339515306308,
+          "gross_win": 2.4287715212538217,
+          "gross_loss": 2.1933681261007583,
+          "trades_share": 0.4382716049382716,
+          "gross_share": 0.4432429796061591,
+          "final_equity": 1.0800690220252198,
+          "total_return": 0.08006902202521982,
+          "max_drawdown": 0.3722049024661982,
+          "sharpe": 0.25130359147789827,
+          "calmar": 0.08127465118870929
+        },
+        "ETHUSDT": {
+          "trades": 182,
+          "win_rate": 0.3131868131868132,
+          "expectancy": -0.0035204145259048547,
+          "profit_factor": 0.8012231461234008,
+          "payoff": 1.7570683029021947,
+          "net_return": -0.6407154437146836,
+          "gross_win": 2.582574548149463,
+          "gross_loss": 3.2232899918641467,
+          "trades_share": 0.5617283950617284,
+          "gross_share": 0.5567570203938409,
+          "final_equity": 0.44732262185151583,
+          "total_return": -0.5526773781484842,
+          "max_drawdown": 0.5781412674882915,
+          "sharpe": -0.6292285229127322,
+          "calmar": -0.4626560964289295
+        }
+      },
+      "per_symbol_raw": {
+        "BTCUSDT": {
+          "symbol": "BTCUSDT",
+          "bars": 22656,
+          "trades": 142,
+          "win_rate": 0.33098591549295775,
+          "expectancy": 0.0016577703884018526,
+          "profit_factor": 1.10732507341189,
+          "payoff": 2.2382102547687137,
+          "max_drawdown": 0.3722049024661982,
+          "total_return": 0.08006902202521982,
+          "cagr": 0.03025082361866782,
+          "sharpe": 0.25130359147789827,
+          "calmar": 0.08127465118870929,
+          "exposure": 0.22281073446327684,
+          "avg_trade_bars": 35.54929577464789,
+          "funding_paid": -0.016017170000000015,
+          "turnover": 284.0,
+          "final_equity": 1.0800690220252198
+        },
+        "ETHUSDT": {
+          "symbol": "ETHUSDT",
+          "bars": 22656,
+          "trades": 182,
+          "win_rate": 0.3131868131868132,
+          "expectancy": -0.0035204145259048547,
+          "profit_factor": 0.8012231461234008,
+          "payoff": 1.7570683029021947,
+          "max_drawdown": 0.5781412674882915,
+          "total_return": -0.5526773781484842,
+          "cagr": -0.26748058200060654,
+          "sharpe": -0.6292285229127322,
+          "calmar": -0.4626560964289295,
+          "exposure": 0.2456744350282486,
+          "avg_trade_bars": 30.582417582417584,
+          "funding_paid": 0.006690180000000004,
+          "turnover": 364.0,
+          "final_equity": 0.44732262185151583
+        }
+      },
+      "monthly": {
+        "bucketing": "calendar month (UTC) of trade exit/realisation time",
+        "months": [
+          {
+            "month": "2021-06",
+            "trades": 17,
+            "win_rate": 0.23529411764705882,
+            "expectancy": -0.0226886428863795,
+            "net_return": -0.3857069290684515,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2021-07",
+            "trades": 18,
+            "win_rate": 0.2222222222222222,
+            "expectancy": -0.0088058344507846,
+            "net_return": -0.15850502011412282,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2021-08",
+            "trades": 13,
+            "win_rate": 0.23076923076923078,
+            "expectancy": -0.010767143679211891,
+            "net_return": -0.1399728678297546,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2021-09",
+            "trades": 7,
+            "win_rate": 0.42857142857142855,
+            "expectancy": 0.007704973984133342,
+            "net_return": 0.053934817888933395,
+            "positive_expectancy": true
+          },
+          {
+            "month": "2021-10",
+            "trades": 14,
+            "win_rate": 0.5,
+            "expectancy": 0.006875399330334185,
+            "net_return": 0.09625559062467859,
+            "positive_expectancy": true
+          },
+          {
+            "month": "2021-11",
+            "trades": 8,
+            "win_rate": 0.375,
+            "expectancy": -0.008708793098946468,
+            "net_return": -0.06967034479157175,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2021-12",
+            "trades": 8,
+            "win_rate": 0.625,
+            "expectancy": 0.026476348772290256,
+            "net_return": 0.21181079017832205,
+            "positive_expectancy": true
+          },
+          {
+            "month": "2022-01",
+            "trades": 12,
+            "win_rate": 0.3333333333333333,
+            "expectancy": -0.007857085212335089,
+            "net_return": -0.09428502254802107,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2022-02",
+            "trades": 10,
+            "win_rate": 0.2,
+            "expectancy": -0.009022003204106566,
+            "net_return": -0.09022003204106566,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2022-03",
+            "trades": 16,
+            "win_rate": 0.375,
+            "expectancy": -0.004721267703881593,
+            "net_return": -0.07554028326210549,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2022-04",
+            "trades": 11,
+            "win_rate": 0.36363636363636365,
+            "expectancy": -0.007218800842373706,
+            "net_return": -0.07940680926611077,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2022-05",
+            "trades": 12,
+            "win_rate": 0.3333333333333333,
+            "expectancy": -0.003443057538964761,
+            "net_return": -0.04131669046757713,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2022-06",
+            "trades": 14,
+            "win_rate": 0.35714285714285715,
+            "expectancy": 0.007837565875455985,
+            "net_return": 0.10972592225638378,
+            "positive_expectancy": true
+          },
+          {
+            "month": "2022-07",
+            "trades": 21,
+            "win_rate": 0.42857142857142855,
+            "expectancy": -0.0020088891344023415,
+            "net_return": -0.04218667182244917,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2022-08",
+            "trades": 15,
+            "win_rate": 0.26666666666666666,
+            "expectancy": 0.0024085566662049567,
+            "net_return": 0.03612834999307435,
+            "positive_expectancy": true
+          },
+          {
+            "month": "2022-09",
+            "trades": 8,
+            "win_rate": 0.25,
+            "expectancy": -0.014241809481808532,
+            "net_return": -0.11393447585446825,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2022-10",
+            "trades": 9,
+            "win_rate": 0.2222222222222222,
+            "expectancy": 0.0036338446678506977,
+            "net_return": 0.03270460201065628,
+            "positive_expectancy": true
+          },
+          {
+            "month": "2022-11",
+            "trades": 10,
+            "win_rate": 0.0,
+            "expectancy": -0.028413776479198082,
+            "net_return": -0.28413776479198083,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2022-12",
+            "trades": 4,
+            "win_rate": 0.0,
+            "expectancy": -0.018618240258552715,
+            "net_return": -0.07447296103421086,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2023-01",
+            "trades": 7,
+            "win_rate": 0.42857142857142855,
+            "expectancy": 0.05107812993428768,
+            "net_return": 0.3575469095400138,
+            "positive_expectancy": true
+          },
+          {
+            "month": "2023-02",
+            "trades": 9,
+            "win_rate": 0.2222222222222222,
+            "expectancy": -0.005724592902290351,
+            "net_return": -0.05152133612061316,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2023-03",
+            "trades": 7,
+            "win_rate": 0.7142857142857143,
+            "expectancy": 0.030141240747805855,
+            "net_return": 0.21098868523464098,
+            "positive_expectancy": true
+          },
+          {
+            "month": "2023-04",
+            "trades": 9,
+            "win_rate": 0.5555555555555556,
+            "expectancy": 0.002577992078345378,
+            "net_return": 0.0232019287051084,
+            "positive_expectancy": true
+          },
+          {
+            "month": "2023-05",
+            "trades": 12,
+            "win_rate": 0.25,
+            "expectancy": -0.00919072811369003,
+            "net_return": -0.11028873736428035,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2023-06",
+            "trades": 7,
+            "win_rate": 0.42857142857142855,
+            "expectancy": 0.020088067279382123,
+            "net_return": 0.14061647095567487,
+            "positive_expectancy": true
+          },
+          {
+            "month": "2023-07",
+            "trades": 6,
+            "win_rate": 0.16666666666666666,
+            "expectancy": -0.013698643614599215,
+            "net_return": -0.08219186168759529,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2023-08",
+            "trades": 5,
+            "win_rate": 0.4,
+            "expectancy": 0.00634040693517055,
+            "net_return": 0.03170203467585275,
+            "positive_expectancy": true
+          },
+          {
+            "month": "2023-09",
+            "trades": 5,
+            "win_rate": 0.0,
+            "expectancy": -0.015837694789108014,
+            "net_return": -0.07918847394554007,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2023-10",
+            "trades": 8,
+            "win_rate": 0.75,
+            "expectancy": 0.04663025192618832,
+            "net_return": 0.37304201540950654,
+            "positive_expectancy": true
+          },
+          {
+            "month": "2023-11",
+            "trades": 10,
+            "win_rate": 0.1,
+            "expectancy": -0.005460193378984813,
+            "net_return": -0.05460193378984812,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2023-12",
+            "trades": 12,
+            "win_rate": 0.16666666666666666,
+            "expectancy": -0.004651829186224948,
+            "net_return": -0.05582195023469938,
+            "positive_expectancy": false
+          }
+        ],
+        "total_months": 31,
+        "positive_months": 12,
+        "frac_positive_expectancy": 0.3870967741935484
+      },
+      "mc": {
+        "n_resamples": 1000,
+        "median_final_equity": 0.47829993822914696,
+        "p5_final_equity": 0.1297195758792612,
+        "p95_final_equity": 1.6904553113777538,
+        "median_max_dd": 0.7010877259583836,
+        "p5_max_dd": 0.45324468031167786,
+        "p95_max_dd": 0.896213027161426,
+        "frac_profitable": 0.18
+      },
+      "stress": {
+        "1x": {
+          "scale": 1.0,
+          "one_way_bps": 8.5,
+          "portfolio_final_equity": 0.7636958219383678,
+          "portfolio_profitable": false,
+          "per_symbol": {
+            "BTCUSDT": {
+              "final_equity": 1.0800690220252198,
+              "total_return": 0.08006902202521982,
+              "trades": 142,
+              "expectancy": 0.0016577703884018526,
+              "funding_paid": -0.016017170000000015,
+              "profitable": true
+            },
+            "ETHUSDT": {
+              "final_equity": 0.44732262185151583,
+              "total_return": -0.5526773781484842,
+              "trades": 182,
+              "expectancy": -0.0035204145259048547,
+              "funding_paid": 0.006690180000000004,
+              "profitable": false
+            }
+          }
+        },
+        "2x": {
+          "scale": 2.0,
+          "one_way_bps": 17.0,
+          "portfolio_final_equity": 0.5881584998954577,
+          "portfolio_profitable": false,
+          "per_symbol": {
+            "BTCUSDT": {
+              "final_equity": 0.8481623219280126,
+              "total_return": -0.15183767807198745,
+              "trades": 142,
+              "expectancy": -4.577151847381749e-05,
+              "funding_paid": -0.016017170000000015,
+              "profitable": false
+            },
+            "ETHUSDT": {
+              "final_equity": 0.32815467786290264,
+              "total_return": -0.6718453221370974,
+              "trades": 182,
+              "expectancy": -0.005215149777190309,
+              "funding_paid": 0.006690180000000004,
+              "profitable": false
+            }
+          }
+        }
+      },
+      "criteria": {
+        "trades>=200": {
+          "value": 324,
+          "threshold": 200,
+          "pass": true
+        },
+        "regimes>=2": {
+          "value": true,
+          "threshold": "trending and range-bound each >=10% of OOS bars",
+          "pass": true
+        },
+        "expectancy>0": {
+          "value": -0.0012509631128445077,
+          "threshold": 0.0,
+          "pass": false
+        },
+        "profit_factor>=1.3": {
+          "value": 0.9251730421720061,
+          "threshold": 1.3,
+          "pass": false
+        },
+        "payoff>=0.8": {
+          "value": 1.9570968199792436,
+          "threshold": 0.8,
+          "pass": true
+        },
+        "maxDD<=20%": {
+          "value": 47.45706486924946,
+          "threshold": 20.0,
+          "pass": false
+        },
+        "calmar>=0.5": {
+          "value": -0.20871853624481992,
+          "threshold": 0.5,
+          "pass": false
+        },
+        "MC>=95% profitable": {
+          "value": 18.0,
+          "threshold": 95.0,
+          "pass": false
+        },
+        "stability>=80% profitable": {
+          "value": 73.91304347826086,
+          "threshold": 80.0,
+          "pass": false
+        },
+        "2x fee/slippage profitable": {
+          "value": false,
+          "threshold": true,
+          "pass": false
+        },
+        ">=70% positive monthly": {
+          "value": 38.70967741935484,
+          "threshold": 70.0,
+          "pass": false
+        }
+      },
+      "failed_criteria": [
+        "expectancy>0",
+        "profit_factor>=1.3",
+        "maxDD<=20%",
+        "calmar>=0.5",
+        "MC>=95% profitable",
+        "stability>=80% profitable",
+        "2x fee/slippage profitable",
+        ">=70% positive monthly"
+      ],
+      "verdict": "FAIL \u2014 failed on expectancy>0, profit_factor>=1.3, maxDD<=20%, calmar>=0.5, MC>=95% profitable, stability>=80% profitable, 2x fee/slippage profitable, >=70% positive monthly",
+      "gating": false,
+      "max_holding_bars": 219,
+      "trades_total": 324,
+      "stab": {
+        "grid_size": 23,
+        "profitable_count": 17,
+        "fraction_evaluated": 1.0,
+        "failures": 0,
+        "frac_profitable": 0.7391304347826086,
+        "grid_factor": 0.2,
+        "params_perturbed": 11,
+        "description": "\u00b120% perturbation over 11 params (2 points each + base); surface narrow spike"
+      }
+    },
+    "regimes_ok": true,
+    "audit": [
+      {
+        "shortcut": "lookahead",
+        "tested_how": "truncated all bars after the cutoff and compared every signal up to the cutoff (bar 17991); repeated on a wrapped copy that uses the next bar's clean target",
+        "result": "clean",
+        "evidence": {
+          "result": "clean",
+          "clean_candidate": {
+            "cutoff": 17991,
+            "target_mismatches": 0,
+            "first_target_mismatch_bar": null,
+            "family_mismatches": {
+              "structure_long": 0,
+              "structure_short": 0,
+              "alignment_long": 0,
+              "alignment_short": 0,
+              "momentum_long": 0,
+              "momentum_short": 0,
+              "vol_filter_long": 0,
+              "vol_filter_short": 0
+            },
+            "past_equal": true
+          },
+          "injected_candidate": {
+            "cutoff": 17991,
+            "target_mismatches": 1,
+            "first_target_mismatch_bar": 17991,
+            "family_mismatches": {
+              "structure_long": 1,
+              "structure_short": 0,
+              "alignment_long": 1,
+              "alignment_short": 0,
+              "momentum_long": 1,
+              "momentum_short": 0,
+              "vol_filter_long": 1,
+              "vol_filter_short": 1
+            },
+            "past_equal": false
+          },
+          "injection_caught": true,
+          "tested_how": "truncated all bars after the cutoff and compared every signal up to the cutoff (bar 17991); repeated on a wrapped copy that uses the next bar's clean target"
+        }
+      },
+      {
+        "shortcut": "survivorship bias",
+        "tested_how": "evaluated the complete fixed stored universe for the slice (BTCUSDT, ETHUSDT); coverage is recorded below. No delisted-pair history exists in this dataset, so a true delisting test is outside the data's scope.",
+        "result": "clean",
+        "evidence": {
+          "result": "clean",
+          "tested_how": "evaluated the complete fixed stored universe for the slice (BTCUSDT, ETHUSDT); coverage is recorded below. No delisted-pair history exists in this dataset, so a true delisting test is outside the data's scope.",
+          "coverage": {
+            "BTCUSDT": {
+              "bars": 35784,
+              "first_open_time_ms": 1622505600000,
+              "last_open_time_ms": 1751324400000
+            },
+            "ETHUSDT": {
+              "bars": 35784,
+              "first_open_time_ms": 1622505600000,
+              "last_open_time_ms": 1751324400000
+            }
+          }
+        }
+      },
+      {
+        "shortcut": "funding omission on perps",
+        "tested_how": "ran identical signals on the full train+validation series with charge_funding=True vs False; a non-zero equity difference is evidence that historical funding is actually charged",
+        "result": "clean",
+        "evidence": {
+          "result": "clean",
+          "default_charge_funding": true,
+          "tested_how": "ran identical signals on the full train+validation series with charge_funding=True vs False; a non-zero equity difference is evidence that historical funding is actually charged",
+          "per_symbol": {
+            "BTCUSDT": {
+              "final_equity_funding_on": 1.062903897578304,
+              "final_equity_funding_off": 1.077487197541464,
+              "difference": -0.01458329996315988,
+              "funding_paid": 0.013611799999999986,
+              "trades": 239
+            },
+            "ETHUSDT": {
+              "final_equity_funding_on": 0.41339994742845865,
+              "final_equity_funding_off": 0.42721872086512785,
+              "difference": -0.013818773436669207,
+              "funding_paid": 0.03286880000000001,
+              "trades": 295
+            }
+          }
+        }
+      },
+      {
+        "shortcut": "single-pair concentration",
+        "tested_how": "reported real per-symbol OOS trade and gross-PnL shares; flag if any pair has <20% of trades, zero trades, or >80% of gross PnL",
+        "result": "clean",
+        "evidence": {
+          "result": "clean",
+          "tested_how": "reported real per-symbol OOS trade and gross-PnL shares; flag if any pair has <20% of trades, zero trades, or >80% of gross PnL",
+          "shares": {
+            "BTCUSDT": {
+              "trades": 93,
+              "trades_share": 0.4603960396039604,
+              "gross_share": 0.3994184834209698,
+              "net_return": -0.08190055626727066
+            },
+            "ETHUSDT": {
+              "trades": 109,
+              "trades_share": 0.5396039603960396,
+              "gross_share": 0.6005815165790301,
+              "net_return": 0.020989225027304048
+            }
+          }
+        }
+      }
+    ]
+  },
+  "funding-fade": {
+    "cand": "funding-fade",
+    "params": {
+      "z_window": 60,
+      "z_entry": 1.8,
+      "rsi_n": 14,
+      "rsi_max_long": 40,
+      "funding_lookback": 8,
+      "funding_thresh": 0.0001,
+      "atr_fast": 14,
+      "atr_slow": 240,
+      "atr_max": 1.3,
+      "volume_n": 24,
+      "vol_mult": 1.0,
+      "roc_n": 24
+    },
+    "trades_oos": 17,
+    "win_rate": 0.5294117647058824,
+    "expectancy": -0.006274517107654241,
+    "profit_factor": 0.5774427792553101,
+    "payoff": 0.5132824704491645,
+    "max_dd": 0.08503736137438589,
+    "max_dd_convention": "concatenated equal-weight OOS equity curve (folds chained multiplicatively, symbols averaged)",
+    "median_fold_max_dd": 0.014509661489304104,
+    "worst_fold_max_dd": 0.11258231088309567,
+    "sharpe": -0.6428920166985814,
+    "calmar": -0.4378039465950937,
+    "final_equity": 0.9447643676230537,
+    "total_return": -0.055235632376946286,
+    "mc_prof": 16.3,
+    "stress2x": false,
+    "verdict": "FAIL \u2014 failed on trades>=200, expectancy>0, profit_factor>=1.3, payoff>=0.8, calmar>=0.5, MC>=95% profitable, stability>=80% profitable, 2x fee/slippage profitable, >=70% positive monthly",
+    "failed_criteria": [
+      "trades>=200",
+      "expectancy>0",
+      "profit_factor>=1.3",
+      "payoff>=0.8",
+      "calmar>=0.5",
+      "MC>=95% profitable",
+      "stability>=80% profitable",
+      "2x fee/slippage profitable",
+      ">=70% positive monthly"
+    ],
+    "criteria": {
+      "trades>=200": {
+        "value": 17,
+        "threshold": 200,
+        "pass": false
+      },
+      "regimes>=2": {
+        "value": true,
+        "threshold": "trending and range-bound each >=10% of OOS bars",
+        "pass": true
+      },
+      "expectancy>0": {
+        "value": -0.006274517107654241,
+        "threshold": 0.0,
+        "pass": false
+      },
+      "profit_factor>=1.3": {
+        "value": 0.5774427792553101,
+        "threshold": 1.3,
+        "pass": false
+      },
+      "payoff>=0.8": {
+        "value": 0.5132824704491645,
+        "threshold": 0.8,
+        "pass": false
+      },
+      "maxDD<=20%": {
+        "value": 8.503736137438588,
+        "threshold": 20.0,
+        "pass": true
+      },
+      "calmar>=0.5": {
+        "value": -0.4378039465950937,
+        "threshold": 0.5,
+        "pass": false
+      },
+      "MC>=95% profitable": {
+        "value": 16.3,
+        "threshold": 95.0,
+        "pass": false
+      },
+      "stability>=80% profitable": {
+        "value": 8.0,
+        "threshold": 80.0,
+        "pass": false
+      },
+      "2x fee/slippage profitable": {
+        "value": false,
+        "threshold": true,
+        "pass": false
+      },
+      ">=70% positive monthly": {
+        "value": 50.0,
+        "threshold": 70.0,
+        "pass": false
+      }
+    },
+    "fold_results": [
+      {
+        "fold": 1,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2023-12-22T00:00:00+00:00",
+        "val_start": "2024-01-01T00:00:00+00:00",
+        "val_end": "2024-05-16T18:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 38,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)",
+        "symbol": "BTCUSDT",
+        "bars": 3282,
+        "trades": 4,
+        "win_rate": 0.5,
+        "expectancy": -0.002022975400917282,
+        "profit_factor": 0.7942284450422672,
+        "payoff": 0.7942284450422672,
+        "max_dd": 0.06190714189550828,
+        "sharpe": -0.2685027628334094,
+        "calmar": -0.3884337244246351,
+        "final_equity": 0.9909282268057948,
+        "total_return": -0.009071773194205157,
+        "funding_paid": -0.00495638
+      },
+      {
+        "fold": 1,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2023-12-22T00:00:00+00:00",
+        "val_start": "2024-01-01T00:00:00+00:00",
+        "val_end": "2024-05-16T18:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 38,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)",
+        "symbol": "ETHUSDT",
+        "bars": 3282,
+        "trades": 4,
+        "win_rate": 0.25,
+        "expectancy": -0.027568025859388945,
+        "profit_factor": 0.20042321067018756,
+        "payoff": 0.6012696320105627,
+        "max_dd": 0.11258231088309567,
+        "sharpe": -1.9564387091687487,
+        "calmar": -2.336534978524031,
+        "final_equity": 0.8920066610733279,
+        "total_return": -0.10799333892667207,
+        "funding_paid": -0.00453352
+      },
+      {
+        "fold": 2,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2024-05-06T18:00:00+00:00",
+        "val_start": "2024-05-16T18:00:00+00:00",
+        "val_end": "2024-09-30T12:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 38,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)",
+        "symbol": "BTCUSDT",
+        "bars": 3282,
+        "trades": 2,
+        "win_rate": 0.5,
+        "expectancy": 0.006414127486527088,
+        "profit_factor": 11.51580078056326,
+        "payoff": 11.51580078056326,
+        "max_dd": 0.008035755704725589,
+        "sharpe": 2.0685026097098187,
+        "calmar": 4.303888880743186,
+        "final_equity": 1.0128111479620583,
+        "total_return": 0.012811147962058289,
+        "funding_paid": -0.00030000000000000003
+      },
+      {
+        "fold": 2,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2024-05-06T18:00:00+00:00",
+        "val_start": "2024-05-16T18:00:00+00:00",
+        "val_end": "2024-09-30T12:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 38,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)",
+        "symbol": "ETHUSDT",
+        "bars": 3282,
+        "trades": 1,
+        "win_rate": 1.0,
+        "expectancy": 0.017541549387194877,
+        "profit_factor": "inf",
+        "payoff": "inf",
+        "max_dd": 0.0008499999999999064,
+        "sharpe": 1.632248013214393,
+        "calmar": 55.93131701061678,
+        "final_equity": 1.0175415493871949,
+        "total_return": 0.017541549387194877,
+        "funding_paid": 0.0
+      },
+      {
+        "fold": 3,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2024-09-20T12:00:00+00:00",
+        "val_start": "2024-09-30T12:00:00+00:00",
+        "val_end": "2025-02-14T06:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 38,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)",
+        "symbol": "BTCUSDT",
+        "bars": 3282,
+        "trades": 5,
+        "win_rate": 0.6,
+        "expectancy": -0.006018920329526134,
+        "profit_factor": 0.5931727833909287,
+        "payoff": 0.39544852226061916,
+        "max_dd": 0.07614447143107794,
+        "sharpe": -0.9259396121260252,
+        "calmar": -1.0927169561474488,
+        "final_equity": 0.9679987539336036,
+        "total_return": -0.03200124606639643,
+        "funding_paid": -0.00269889
+      },
+      {
+        "fold": 3,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2024-09-20T12:00:00+00:00",
+        "val_start": "2024-09-30T12:00:00+00:00",
+        "val_end": "2025-02-14T06:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 38,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)",
+        "symbol": "ETHUSDT",
+        "bars": 3282,
+        "trades": 1,
+        "win_rate": 1.0,
+        "expectancy": 0.01142201149848443,
+        "profit_factor": "inf",
+        "payoff": "inf",
+        "max_dd": 0.02098356727388262,
+        "sharpe": 1.3092945665474593,
+        "calmar": 1.4680241064555426,
+        "final_equity": 1.011423883662664,
+        "total_return": 0.011423883662663892,
+        "funding_paid": -0.00211736
+      },
+      {
+        "fold": 4,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2025-02-04T06:00:00+00:00",
+        "val_start": "2025-02-14T06:00:00+00:00",
+        "val_end": "2025-07-01T00:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 38,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)",
+        "symbol": "BTCUSDT",
+        "bars": 3282,
+        "trades": 0,
+        "win_rate": 0.0,
+        "expectancy": 0.0,
+        "profit_factor": 0.0,
+        "payoff": 0.0,
+        "max_dd": 0.0,
+        "sharpe": 0.0,
+        "calmar": 0.0,
+        "final_equity": 1.0,
+        "total_return": 0.0,
+        "funding_paid": 0.0
+      },
+      {
+        "fold": 4,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2025-02-04T06:00:00+00:00",
+        "val_start": "2025-02-14T06:00:00+00:00",
+        "val_end": "2025-07-01T00:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 38,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)",
+        "symbol": "ETHUSDT",
+        "bars": 3282,
+        "trades": 0,
+        "win_rate": 0.0,
+        "expectancy": 0.0,
+        "profit_factor": 0.0,
+        "payoff": 0.0,
+        "max_dd": 0.0,
+        "sharpe": 0.0,
+        "calmar": 0.0,
+        "final_equity": 1.0,
+        "total_return": 0.0,
+        "funding_paid": 0.0
+      }
+    ],
+    "folds": [
+      {
+        "fold": 1,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2023-12-22T00:00:00+00:00",
+        "val_start": "2024-01-01T00:00:00+00:00",
+        "val_end": "2024-05-16T18:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 38,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)"
+      },
+      {
+        "fold": 2,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2024-05-06T18:00:00+00:00",
+        "val_start": "2024-05-16T18:00:00+00:00",
+        "val_end": "2024-09-30T12:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 38,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)"
+      },
+      {
+        "fold": 3,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2024-09-20T12:00:00+00:00",
+        "val_start": "2024-09-30T12:00:00+00:00",
+        "val_end": "2025-02-14T06:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 38,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)"
+      },
+      {
+        "fold": 4,
+        "train_start": "2021-06-01T00:00:00+00:00",
+        "train_end": "2025-02-04T06:00:00+00:00",
+        "val_start": "2025-02-14T06:00:00+00:00",
+        "val_end": "2025-07-01T00:00:00+00:00",
+        "embargo_bars": 240,
+        "purge_bars": 240,
+        "max_holding_bars": 38,
+        "is_oos": true,
+        "label": "out-of-sample (validation slice)"
+      }
+    ],
+    "mc": {
+      "n_resamples": 1000,
+      "median_final_equity": 0.897423798499438,
+      "p5_final_equity": 0.7223526772747809,
+      "p95_final_equity": 1.0790131081517569,
+      "median_max_dd": 0.1552661452827142,
+      "p5_max_dd": 0.062369512373638414,
+      "p95_max_dd": 0.29924337293967684,
+      "frac_profitable": 0.163
+    },
+    "stab": {
+      "grid_size": 25,
+      "profitable_count": 2,
+      "fraction_evaluated": 1.0,
+      "failures": 0,
+      "frac_profitable": 0.08,
+      "grid_factor": 0.2,
+      "params_perturbed": 12,
+      "description": "\u00b120% perturbation over 12 params (2 points each + base); surface narrow spike"
+    },
+    "stab_oos": {
+      "grid_size": 25,
+      "profitable_count": 3,
+      "fraction_evaluated": 1.0,
+      "failures": 0,
+      "frac_profitable": 0.12,
+      "grid_factor": 0.2,
+      "params_perturbed": 12,
+      "description": "\u00b120% perturbation over 12 params (2 points each + base); surface narrow spike"
+    },
+    "stress": {
+      "1x": {
+        "scale": 1.0,
+        "one_way_bps": 8.5,
+        "final_equity": 0.95694318443879,
+        "total_return": -0.04305681556120999,
+        "trades": 26,
+        "expectancy": -0.0013878888163452218,
+        "funding_paid": -0.012399590000000002,
+        "profitable": false
+      },
+      "2x": {
+        "scale": 2.0,
+        "one_way_bps": 17.0,
+        "final_equity": 0.9155157719649549,
+        "total_return": -0.08448422803504507,
+        "trades": 26,
+        "expectancy": -0.003086250902085628,
+        "funding_paid": -0.012399590000000002,
+        "profitable": false
+      }
+    },
+    "stress_oos": {
+      "1x": {
+        "scale": 1.0,
+        "one_way_bps": 8.5,
+        "portfolio_final_equity": 0.9447643676230545,
+        "portfolio_profitable": false,
+        "per_symbol": {
+          "BTCUSDT": {
+            "final_equity": 0.9715059634000429,
+            "total_return": -0.028494036599957084,
+            "trades": 11,
+            "expectancy": -0.002305295298022329,
+            "funding_paid": -0.00795527,
+            "profitable": false
+          },
+          "ETHUSDT": {
+            "final_equity": 0.9180227718460661,
+            "total_return": -0.08197722815393393,
+            "trades": 6,
+            "expectancy": -0.013551423758646078,
+            "funding_paid": -0.00665088,
+            "profitable": false
+          }
+        }
+      },
+      "2x": {
+        "scale": 2.0,
+        "one_way_bps": 17.0,
+        "portfolio_final_equity": 0.9310897734966925,
+        "portfolio_profitable": false,
+        "per_symbol": {
+          "BTCUSDT": {
+            "final_equity": 0.9534848471296664,
+            "total_return": -0.04651515287033359,
+            "trades": 11,
+            "expectancy": -0.00400209712991817,
+            "funding_paid": -0.00795527,
+            "profitable": false
+          },
+          "ETHUSDT": {
+            "final_equity": 0.9086946998637186,
+            "total_return": -0.09130530013628135,
+            "trades": 6,
+            "expectancy": -0.015229099046836891,
+            "funding_paid": -0.00665088,
+            "profitable": false
+          }
+        }
+      }
+    },
+    "monthly": {
+      "bucketing": "calendar month (UTC) of trade exit/realisation time",
+      "months": [
+        {
+          "month": "2024-02",
+          "trades": 1,
+          "win_rate": 1.0,
+          "expectancy": 0.010810726510493973,
+          "net_return": 0.010810726510493973,
+          "positive_expectancy": true
+        },
+        {
+          "month": "2024-03",
+          "trades": 4,
+          "win_rate": 0.0,
+          "expectancy": -0.02757308274003112,
+          "net_return": -0.11029233096012447,
+          "positive_expectancy": false
+        },
+        {
+          "month": "2024-04",
+          "trades": 3,
+          "win_rate": 0.6666666666666666,
+          "expectancy": -0.006294133530531469,
+          "net_return": -0.018882400591594406,
+          "positive_expectancy": false
+        },
+        {
+          "month": "2024-06",
+          "trades": 3,
+          "win_rate": 0.6666666666666666,
+          "expectancy": 0.010123268120083018,
+          "net_return": 0.030369804360249053,
+          "positive_expectancy": true
+        },
+        {
+          "month": "2024-11",
+          "trades": 2,
+          "win_rate": 0.5,
+          "expectancy": -0.02153145999967393,
+          "net_return": -0.04306291999934786,
+          "positive_expectancy": false
+        },
+        {
+          "month": "2024-12",
+          "trades": 4,
+          "win_rate": 0.75,
+          "expectancy": 0.006097582462550405,
+          "net_return": 0.02439032985020162,
+          "positive_expectancy": true
+        }
+      ],
+      "total_months": 6,
+      "positive_months": 3,
+      "frac_positive_expectancy": 0.5
+    },
+    "per_symbol": {
+      "BTCUSDT": {
+        "trades": 11,
+        "win_rate": 0.5454545454545454,
+        "expectancy": -0.002305295298022329,
+        "profit_factor": 0.7785663644744283,
+        "payoff": 0.6488053037286903,
+        "net_return": -0.02535824827824562,
+        "gross_win": 0.0891602539269769,
+        "gross_loss": 0.11451850220522253,
+        "trades_share": 0.6470588235294118,
+        "gross_share": 0.5115032740671064,
+        "final_equity": 0.9715059634000419,
+        "total_return": -0.028494036599958084,
+        "max_drawdown": 0.07614447143107794,
+        "sharpe": -0.29077566827912366,
+        "calmar": -0.2510705926160852
+      },
+      "ETHUSDT": {
+        "trades": 6,
+        "win_rate": 0.5,
+        "expectancy": -0.013551423758646078,
+        "profit_factor": 0.41043635360115654,
+        "payoff": 0.4104363536011566,
+        "net_return": -0.08130854255187647,
+        "gross_win": 0.056604544607623763,
+        "gross_loss": 0.13791308715950024,
+        "trades_share": 0.35294117647058826,
+        "gross_share": 0.4884967259328936,
+        "final_equity": 0.9180227718460656,
+        "total_return": -0.08197722815393438,
+        "max_drawdown": 0.11596346294462512,
+        "sharpe": -0.6968367953593385,
+        "calmar": -0.47871042269832204
+      }
+    },
+    "in_sample": {
+      "aggregate": {
+        "trades": 18,
+        "win_rate": 0.5,
+        "expectancy": 0.0019212674014073684,
+        "profit_factor": 1.2992479644763844,
+        "payoff": 1.2992479644763844,
+        "net_return": 0.03458281322533263,
+        "gross_win": 0.150148555788844,
+        "gross_loss": 0.11556574256351138
+      },
+      "curve": {
+        "final_equity": 1.0157501839556389,
+        "total_return": 0.015750183955638875,
+        "max_drawdown": 0.046136954219103354,
+        "cagr": 0.006064844007950487,
+        "sharpe": 0.209031990713824,
+        "calmar": 0.1314530642648988,
+        "bars": 22656
+      },
+      "max_dd": 0.046136954219103354,
+      "per_symbol": {
+        "BTCUSDT": {
+          "trades": 14,
+          "win_rate": 0.5,
+          "expectancy": 0.002581184720563385,
+          "profit_factor": 1.4068195798516434,
+          "payoff": 1.4068195798516434,
+          "net_return": 0.03613658608788739,
+          "gross_win": 0.1249636432837713,
+          "gross_loss": 0.08882705719588391,
+          "trades_share": 0.7777777777777778,
+          "gross_share": 0.8045886194507834,
+          "final_equity": 1.0334406913306475,
+          "total_return": 0.03344069133064753,
+          "max_drawdown": 0.09088022860241984,
+          "sharpe": 0.2426021760871679,
+          "calmar": 0.14093806512786383
+        },
+        "ETHUSDT": {
+          "trades": 4,
+          "win_rate": 0.5,
+          "expectancy": -0.00038844321563868967,
+          "profit_factor": 0.941890454179325,
+          "payoff": 0.941890454179325,
+          "net_return": -0.0015537728625547587,
+          "gross_win": 0.02518491250507271,
+          "gross_loss": 0.02673868536762747,
+          "trades_share": 0.2222222222222222,
+          "gross_share": 0.19541138054921653,
+          "final_equity": 0.9980596765806304,
+          "total_return": -0.0019403234193695607,
+          "max_drawdown": 0.02498176501359617,
+          "sharpe": -0.034717950463338136,
+          "calmar": -0.030069606411137706
+        }
+      },
+      "per_symbol_raw": {
+        "BTCUSDT": {
+          "symbol": "BTCUSDT",
+          "bars": 22656,
+          "trades": 14,
+          "win_rate": 0.5,
+          "expectancy": 0.002581184720563385,
+          "profit_factor": 1.4068195798516434,
+          "payoff": 1.4068195798516434,
+          "max_drawdown": 0.09088022860241984,
+          "total_return": 0.03344069133064753,
+          "cagr": 0.012808483577603003,
+          "sharpe": 0.2426021760871679,
+          "calmar": 0.14093806512786383,
+          "exposure": 0.0111670197740113,
+          "avg_trade_bars": 18.071428571428573,
+          "funding_paid": -0.00387265,
+          "turnover": 28.0,
+          "final_equity": 1.0334406913306475
+        },
+        "ETHUSDT": {
+          "symbol": "ETHUSDT",
+          "bars": 22656,
+          "trades": 4,
+          "win_rate": 0.5,
+          "expectancy": -0.00038844321563868967,
+          "profit_factor": 0.941890454179325,
+          "payoff": 0.941890454179325,
+          "max_drawdown": 0.02498176501359617,
+          "total_return": -0.0019403234193695607,
+          "cagr": -0.000751191841414367,
+          "sharpe": -0.034717950463338136,
+          "calmar": -0.030069606411137706,
+          "exposure": 0.001942090395480226,
+          "avg_trade_bars": 11.0,
+          "funding_paid": -0.00122664,
+          "turnover": 8.0,
+          "final_equity": 0.9980596765806304
+        }
+      },
+      "monthly": {
+        "bucketing": "calendar month (UTC) of trade exit/realisation time",
+        "months": [
+          {
+            "month": "2021-08",
+            "trades": 1,
+            "win_rate": 1.0,
+            "expectancy": 0.030271888755774246,
+            "net_return": 0.030271888755774246,
+            "positive_expectancy": true
+          },
+          {
+            "month": "2021-09",
+            "trades": 1,
+            "win_rate": 0.0,
+            "expectancy": -0.016309568867676205,
+            "net_return": -0.016309568867676205,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2021-10",
+            "trades": 5,
+            "win_rate": 0.4,
+            "expectancy": -0.00696418482273915,
+            "net_return": -0.03482092411369575,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2021-11",
+            "trades": 3,
+            "win_rate": 1.0,
+            "expectancy": 0.019573761866819177,
+            "net_return": 0.05872128560045753,
+            "positive_expectancy": true
+          },
+          {
+            "month": "2022-11",
+            "trades": 2,
+            "win_rate": 0.5,
+            "expectancy": 0.0013671454464947996,
+            "net_return": 0.0027342908929895993,
+            "positive_expectancy": true
+          },
+          {
+            "month": "2023-08",
+            "trades": 1,
+            "win_rate": 0.0,
+            "expectancy": -0.020178815112243065,
+            "net_return": -0.020178815112243065,
+            "positive_expectancy": false
+          },
+          {
+            "month": "2023-10",
+            "trades": 1,
+            "win_rate": 1.0,
+            "expectancy": 0.010733677819445342,
+            "net_return": 0.010733677819445342,
+            "positive_expectancy": true
+          },
+          {
+            "month": "2023-11",
+            "trades": 4,
+            "win_rate": 0.25,
+            "expectancy": 0.000857744562570234,
+            "net_return": 0.003430978250280936,
+            "positive_expectancy": true
+          }
+        ],
+        "total_months": 8,
+        "positive_months": 5,
+        "frac_positive_expectancy": 0.625
+      },
+      "mc": {
+        "n_resamples": 1000,
+        "median_final_equity": 1.0266178679531028,
+        "p5_final_equity": 0.8893739226681213,
+        "p95_final_equity": 1.1823602218158942,
+        "median_max_dd": 0.06525924672502886,
+        "p5_max_dd": 0.017759611007998173,
+        "p95_max_dd": 0.15053753587471178,
+        "frac_profitable": 0.618
+      },
+      "stress": {
+        "1x": {
+          "scale": 1.0,
+          "one_way_bps": 8.5,
+          "portfolio_final_equity": 1.0157501839556389,
+          "portfolio_profitable": true,
+          "per_symbol": {
+            "BTCUSDT": {
+              "final_equity": 1.0334406913306475,
+              "total_return": 0.03344069133064753,
+              "trades": 14,
+              "expectancy": 0.002581184720563385,
+              "funding_paid": -0.00387265,
+              "profitable": true
+            },
+            "ETHUSDT": {
+              "final_equity": 0.9980596765806304,
+              "total_return": -0.0019403234193695607,
+              "trades": 4,
+              "expectancy": -0.00038844321563868967,
+              "funding_paid": -0.00122664,
+              "profitable": false
+            }
+          }
+        },
+        "2x": {
+          "scale": 2.0,
+          "one_way_bps": 17.0,
+          "portfolio_final_equity": 1.0001959056126897,
+          "portfolio_profitable": true,
+          "per_symbol": {
+            "BTCUSDT": {
+              "final_equity": 1.0091045233981033,
+              "total_return": 0.009104523398103304,
+              "trades": 14,
+              "expectancy": 0.0008760723421566656,
+              "funding_paid": -0.00387265,
+              "profitable": true
+            },
+            "ETHUSDT": {
+              "final_equity": 0.9912872878272759,
+              "total_return": -0.008712712172724069,
+              "trades": 4,
+              "expectancy": -0.00208850508099917,
+              "funding_paid": -0.00122664,
+              "profitable": false
+            }
+          }
+        }
+      },
+      "criteria": {
+        "trades>=200": {
+          "value": 18,
+          "threshold": 200,
+          "pass": false
+        },
+        "regimes>=2": {
+          "value": true,
+          "threshold": "trending and range-bound each >=10% of OOS bars",
+          "pass": true
+        },
+        "expectancy>0": {
+          "value": 0.0019212674014073684,
+          "threshold": 0.0,
+          "pass": true
+        },
+        "profit_factor>=1.3": {
+          "value": 1.2992479644763844,
+          "threshold": 1.3,
+          "pass": false
+        },
+        "payoff>=0.8": {
+          "value": 1.2992479644763844,
+          "threshold": 0.8,
+          "pass": true
+        },
+        "maxDD<=20%": {
+          "value": 4.613695421910336,
+          "threshold": 20.0,
+          "pass": true
+        },
+        "calmar>=0.5": {
+          "value": 0.1314530642648988,
+          "threshold": 0.5,
+          "pass": false
+        },
+        "MC>=95% profitable": {
+          "value": 61.8,
+          "threshold": 95.0,
+          "pass": false
+        },
+        "stability>=80% profitable": {
+          "value": 8.0,
+          "threshold": 80.0,
+          "pass": false
+        },
+        "2x fee/slippage profitable": {
+          "value": true,
+          "threshold": true,
+          "pass": true
+        },
+        ">=70% positive monthly": {
+          "value": 62.5,
+          "threshold": 70.0,
+          "pass": false
+        }
+      },
+      "failed_criteria": [
+        "trades>=200",
+        "profit_factor>=1.3",
+        "calmar>=0.5",
+        "MC>=95% profitable",
+        "stability>=80% profitable",
+        ">=70% positive monthly"
+      ],
+      "verdict": "FAIL \u2014 failed on trades>=200, profit_factor>=1.3, calmar>=0.5, MC>=95% profitable, stability>=80% profitable, >=70% positive monthly",
+      "gating": false,
+      "max_holding_bars": 38,
+      "trades_total": 18,
+      "stab": {
+        "grid_size": 25,
+        "profitable_count": 2,
+        "fraction_evaluated": 1.0,
+        "failures": 0,
+        "frac_profitable": 0.08,
+        "grid_factor": 0.2,
+        "params_perturbed": 12,
+        "description": "\u00b120% perturbation over 12 params (2 points each + base); surface narrow spike"
+      }
+    },
+    "regimes_ok": true,
+    "audit": [
+      {
+        "shortcut": "lookahead",
+        "tested_how": "truncated all bars after the cutoff and compared every signal up to the cutoff (bar 21203); repeated on a wrapped copy that uses the next bar's clean target",
+        "result": "clean",
+        "evidence": {
+          "result": "clean",
+          "clean_candidate": {
+            "cutoff": 21203,
+            "target_mismatches": 0,
+            "first_target_mismatch_bar": null,
+            "family_mismatches": {
+              "funding_signal_long": 0,
+              "funding_signal_short": 0,
+              "mean_reversion_long": 0,
+              "mean_reversion_short": 0,
+              "regime_filter_long": 0,
+              "regime_filter_short": 0,
+              "momentum_filter_long": 0,
+              "momentum_filter_short": 0
+            },
+            "past_equal": true
+          },
+          "injected_candidate": {
+            "cutoff": 21203,
+            "target_mismatches": 1,
+            "first_target_mismatch_bar": 21203,
+            "family_mismatches": {
+              "funding_signal_long": 0,
+              "funding_signal_short": 1,
+              "mean_reversion_long": 0,
+              "mean_reversion_short": 1,
+              "regime_filter_long": 1,
+              "regime_filter_short": 1,
+              "momentum_filter_long": 1,
+              "momentum_filter_short": 1
+            },
+            "past_equal": false
+          },
+          "injection_caught": true,
+          "tested_how": "truncated all bars after the cutoff and compared every signal up to the cutoff (bar 21203); repeated on a wrapped copy that uses the next bar's clean target"
+        }
+      },
+      {
+        "shortcut": "survivorship bias",
+        "tested_how": "evaluated the complete fixed stored universe for the slice (BTCUSDT, ETHUSDT); coverage is recorded below. No delisted-pair history exists in this dataset, so a true delisting test is outside the data's scope.",
+        "result": "clean",
+        "evidence": {
+          "result": "clean",
+          "tested_how": "evaluated the complete fixed stored universe for the slice (BTCUSDT, ETHUSDT); coverage is recorded below. No delisted-pair history exists in this dataset, so a true delisting test is outside the data's scope.",
+          "coverage": {
+            "BTCUSDT": {
+              "bars": 35784,
+              "first_open_time_ms": 1622505600000,
+              "last_open_time_ms": 1751324400000
+            },
+            "ETHUSDT": {
+              "bars": 35784,
+              "first_open_time_ms": 1622505600000,
+              "last_open_time_ms": 1751324400000
+            }
+          }
+        }
+      },
+      {
+        "shortcut": "funding omission on perps",
+        "tested_how": "ran identical signals on the full train+validation series with charge_funding=True vs False; a non-zero equity difference is evidence that historical funding is actually charged",
+        "result": "clean",
+        "evidence": {
+          "result": "clean",
+          "default_charge_funding": true,
+          "tested_how": "ran identical signals on the full train+validation series with charge_funding=True vs False; a non-zero equity difference is evidence that historical funding is actually charged",
+          "per_symbol": {
+            "BTCUSDT": {
+              "final_equity_funding_on": 0.95694318443879,
+              "final_equity_funding_off": 0.9451538803494564,
+              "difference": 0.011789304089333652,
+              "funding_paid": -0.012399590000000002,
+              "trades": 26
+            },
+            "ETHUSDT": {
+              "final_equity_funding_on": 0.8976777849949196,
+              "final_equity_funding_off": 0.8893298966221116,
+              "difference": 0.008347888372807977,
+              "funding_paid": -0.0093448,
+              "trades": 11
+            }
+          }
+        }
+      },
+      {
+        "shortcut": "single-pair concentration",
+        "tested_how": "reported real per-symbol OOS trade and gross-PnL shares; flag if any pair has <20% of trades, zero trades, or >80% of gross PnL",
+        "result": "clean",
+        "evidence": {
+          "result": "clean",
+          "tested_how": "reported real per-symbol OOS trade and gross-PnL shares; flag if any pair has <20% of trades, zero trades, or >80% of gross PnL",
+          "shares": {
+            "BTCUSDT": {
+              "trades": 11,
+              "trades_share": 0.6470588235294118,
+              "gross_share": 0.5115032740671064,
+              "net_return": -0.02535824827824562
+            },
+            "ETHUSDT": {
+              "trades": 6,
+              "trades_share": 0.35294117647058826,
+              "gross_share": 0.4884967259328936,
+              "net_return": -0.08130854255187647
+            }
+          }
+        }
+      }
+    ]
+  }
+}

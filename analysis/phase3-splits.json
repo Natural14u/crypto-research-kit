@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "generated_by": "phase3-strategy-lab",
+  "venue": "bybit",
+  "category": "linear",
+  "timeframe": "1h",
+  "symbols": ["BTCUSDT", "ETHUSDT"],
+  "data_root": "data/history",
+  "bar_open_time_semantics": "start inclusive, end exclusive; a bar is visible only after its close_time",
+  "slices": {
+    "train": {
+      "start": "2021-06-01T00:00:00Z",
+      "end_exclusive": "2024-01-01T00:00:00Z",
+      "as_of": "2024-01-01T00:00:00Z",
+      "sealed": false
+    },
+    "validation": {
+      "start": "2024-01-01T00:00:00Z",
+      "end_exclusive": "2025-07-01T00:00:00Z",
+      "as_of": "2025-07-01T00:00:00Z",
+      "sealed": false
+    },
+    "test": {
+      "start": "2025-07-01T00:00:00Z",
+      "end_exclusive": "2026-10-01T00:00:00Z",
+      "as_of": "2026-10-01T00:00:00Z",
+      "sealed": true,
+      "note": "Phase 3 must not read or score this slice. Any request overlapping it raises SealedSliceError."
+    }
+  },
+  "notes": {
+    "ethusdt_leading_gap": "ETHUSDT has no linear-perp history before 2021-03-15T03:00:00Z (8,352 missing bars). The train slice starts 2021-06-01, after the gap, so no train/validation bar is affected. Gaps are never forward-filled.",
+    "test_sealed_by": "src/strategy/splits.py::assert_not_sealed / load_slice; tests/strategy/test_splits.py"
+  }
+}

@@ -46,6 +46,33 @@ by owner decision.
 If you have already paid before opening an issue, open the intake issue anyway and include the
 transaction hash. No screenshot or attachment is needed.
 
+A read-only watcher also checks the chains and posts a detection comment on the matching issue. Its
+comment is a notification, not a confirmation: the owner still verifies the transfer.
+
+## Automatic monitoring
+
+[`.github/workflows/payment-watch.yml`](../.github/workflows/payment-watch.yml) runs
+`scripts/watch_payments.py` every 10 minutes.
+
+- **Arbitrum One:** `eth_getLogs` filtered to the native USDC contract and the published receiving
+  address, read only after a confirmation window.
+- **Solana:** `getSignaturesForAddress` plus `getTransaction` with `encoding: jsonParsed`, accepting
+  only finalized balance increases for the USDC or USDT mint at the published address.
+- Matches are deduplicated by transaction hash. Scan state lives in a GitHub Actions cache, not in
+  a repository commit, and the workflow needs no wallet key or signing capability.
+- The workflow comments only when exactly one open `[Audit intake]` or `[Cockpit intake]` issue
+  matches the transaction hash or its payment fields. Ambiguous or unmatched transfers are logged,
+  not guessed.
+
+**Limits:** detection is not confirmation. The watcher never marks an invoice paid, never releases
+work, and cannot reverse or refund a payment. Public RPC endpoints can throttle; repository
+variables `SOLANA_RPC_URL` and `ARBITRUM_RPC_URL` can override them with a paid endpoint, with any
+credential kept in GitHub Secrets rather than in this repository. Scheduled workflows may pause
+after prolonged repository inactivity.
+
+To run it by hand: **Actions → Payment watch → Run workflow**. To scan locally without posting or
+writing state, run `python3 scripts/watch_payments.py --dry-run`.
+
 ## Safety
 
 - Never send a seed phrase, private key, keystore file or exchange credentials. We will never ask

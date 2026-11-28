@@ -1,0 +1,43 @@
+name: Payment watch
+
+# Read-only detection of incoming stablecoin payments. It comments on intake
+# issues; it never signs, moves funds, auto-confirms, or starts work.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  actions: write
+
+concurrency:
+  group: payment-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Restore scan state
+        uses: actions/cache@v4
+        with:
+          path: data/payment-watch/state.json
+          key: payment-watch-${{ github.run_id }}
+          restore-keys: |
+            payment-watch-
+
+      - name: Scan chains and comment on matches
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SOLANA_RPC_URL: ${{ vars.SOLANA_RPC_URL || 'https://api.mainnet-beta.solana.com' }}
+          ARBITRUM_RPC_URL: ${{ vars.ARBITRUM_RPC_URL || 'https://arb1.arbitrum.io/rpc' }}
+        run: python3 scripts/watch_payments.py

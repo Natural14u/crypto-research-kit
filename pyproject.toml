@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crypto-research-kit"
+version = "0.1.0"
+description = "Reference implementation for pre-registered strategy validation (research record, not a trading system)"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic==2.13.4",
+    "pandas==3.1.1",
+    "numpy==2.5.2",
+    "duckdb==1.5.5",
+    "aiohttp==3.14.1",
+    "websockets==15.0.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.1.1"]
+
+# Each console script targets an existing module entry point; no new commands.
+[project.scripts]
+crypto-research-data = "src.data.__main__:main"
+crypto-research-backtest = "src.backtest.cli:main"
+
+# Keep the imported package layout as-is: src.data / src.strategy / src.backtest,
+# research, scripts.  Tests and data stores are not installable packages.
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*", "research*", "scripts*"]
+exclude = ["tests*", "data*", "analysis*", "docs*", "tools*"]
+namespaces = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# The data suite's modules import helpers from conftest directly; make that
+# module importable while still collecting every suite in one invocation.
+pythonpath = ["tests/data"]

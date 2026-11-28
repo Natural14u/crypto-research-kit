@@ -1,0 +1,20 @@
+DATA_LICENSE — scaffolding notice (pending the human license gate)
+
+The following materials are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0):
+
+  * data/ manifests and schemas (the committed JSON metadata only; Bybit
+    Parquet files are gitignored and are not part of this repository);
+  * analysis/ (research reports, pre-registrations, measurements, specs);
+  * docs/ (decision records, prompts, and publication material).
+
+You are free to share and adapt these materials, including commercially, provided
+you give appropriate credit, link to the license, and indicate changes. No
+additional restrictions may be imposed on the licensed material.
+
+License text: https://creativecommons.org/licenses/by/4.0/legalcode
+Human-readable summary: https://creativecommons.org/licenses/by/4.0/
+
+These materials are provided without warranties. Source code is licensed
+separately under the MIT License (see LICENSE). This notice is scaffolding
+pending explicit owner approval; do not publish externally before that gate.

@@ -1,0 +1,56 @@
+name: Validation audit intake
+description: Request a paid pre-registered strategy-validation audit ($750; first three at $500).
+title: "[Audit intake] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for your interest. This is a research-validation service, not investment advice.
+
+        - Price: **$750** per single-strategy audit; **$500** for each of the first three engagements.
+        - Do **not** include exchange keys, credentials, live account data, or order access.
+        - A negative result, including a **stop** decision, is a complete deliverable.
+        - Scope and payment instructions are confirmed by reply before any measurement starts.
+  - type: textarea
+    id: strategy
+    attributes:
+      label: Strategy description
+      description: Instrument, venue, horizon, and the policies you want compared.
+      placeholder: "Example: 1h perpetual futures, BTCUSDT and ETHUSDT, comparing two entry policies."
+    validations:
+      required: true
+  - type: textarea
+    id: costs
+    attributes:
+      label: Cost and margin model inputs
+      description: Fee, slippage, impact, and the margin model to be tested.
+      placeholder: "Example: 5.5 bps fee + 2.0 slippage + 1.0 impact per side; isolated 3x vs portfolio margin."
+    validations:
+      required: true
+  - type: textarea
+    id: windows
+    attributes:
+      label: Data windows
+      description: Which windows should be calibration, evaluation, and sealed hold-out.
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: What decision do you want the audit to support?
+      description: The question the pre-registration should answer.
+    validations:
+      required: true
+  - type: checkboxes
+    id: agreements
+    attributes:
+      label: Agreements
+      options:
+        - label: I will not provide exchange credentials or execution access.
+          required: true
+        - label: I accept that the gate is fixed before results — harder is allowed, easier is not.
+          required: true
+        - label: I accept that a negative result, including stop, is a valid deliverable.
+          required: true
+        - label: I understand this is research validation, not a trade signal or a promise of returns.
+          required: true

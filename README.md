@@ -10,6 +10,17 @@ pre-registered gate, and the owner has closed the project: this repository is re
 ([ADR-003](docs/decisions/ADR-003-close-trading-rnd.md)). Nothing is deployed.
 Read this page before touching anything.
 
+## Products built from this record
+
+- **Paid pre-registered strategy validation** — $750 per audit, first three at $500:
+  [`docs/validation-service.md`](docs/validation-service.md).
+- **Orca + Hermes agent cockpit template** — $299 template, $499 setup session, $699 bundle:
+  [`docs/agent-cockpit/README.md`](docs/agent-cockpit/README.md).
+- **Public landing page** — [`site/index.html`](site/index.html), served from the `/site` folder via
+  GitHub Pages. Intake uses the issue templates in `.github/ISSUE_TEMPLATE/`.
+
+No Parquet is published; Bybit redistribution terms must be checked before any data is shared.
+
 ---
 
 ## Bottom line
@@ -122,14 +133,14 @@ Splits (authoritative, `src/strategy/splits.py`):
 ## 4. How to reproduce
 
 Dependencies (installed): Python 3.12, `pydantic` 2.13, `pandas` 3.1, `numpy` 2.5, `duckdb` 1.5,
-`aiohttp` 3.14, `websockets` 15.0, `pytest` 9.1. There is no lockfile yet.
+`aiohttp` 3.14, `websockets` 15.0, `pytest` 9.1. Exact pins are in `requirements.lock`.
 
 ```bash
-# tests — run each suite separately (two test_lookahead.py basenames still clash)
-python3 -m pytest tests/data -q       # 85
-python3 -m pytest tests/strategy -q   # 45
-python3 -m pytest tests/backtest -q   # 13
-python3 -m pytest tests/research -q   # 5
+# one-command verification: tests, data stores, determinism, links
+bash scripts/check.sh
+
+# tests — all four suites in one invocation
+python3 -m pytest tests -q           # 148 passed
 
 # data integrity
 python3 -m src.data verify --data-root data/history

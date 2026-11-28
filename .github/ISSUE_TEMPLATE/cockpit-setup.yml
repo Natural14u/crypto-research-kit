@@ -1,0 +1,52 @@
+name: Cockpit setup request
+description: Request the Orca + Hermes agent cockpit template and/or a supervised setup session.
+title: "[Cockpit intake] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Pricing: **$299** template one-time, **$499** per setup session, **$699** bundle.
+
+        - No keys, credentials or personal identifiers in this issue.
+        - Notification targets are placeholders until you choose your own platform conversation.
+        - Scope and payment instructions are confirmed by reply before work starts.
+  - type: dropdown
+    id: package
+    attributes:
+      label: What do you want?
+      options:
+        - Template only ($299)
+        - Setup session only ($499)
+        - Bundle: template + one setup session ($699)
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: What should the agents collaborate on?
+      description: A short description of the project and the decision points that need owner affirmation.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment details
+      description: Operating system, repository location, and how many workers should run in parallel. Do not include secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: autostart
+    attributes:
+      label: Autostart status
+      description: Has the IDE app been opening automatically after a reboot? If not, describe the symptom.
+    validations:
+      required: false
+  - type: checkboxes
+    id: agreements
+    attributes:
+      label: Agreements
+      options:
+        - label: I understand the cockpit does not trade, place orders, or promise returns or model savings.
+          required: true
+        - label: I will keep credentials and personal chat IDs out of the repository.
+          required: true

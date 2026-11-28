@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pre-registered validation &amp; supervised agent workflows</title>
+  <meta name="description" content="Paid pre-registered strategy validation and a supervised Orca + Hermes multi-agent cockpit template. No trade signals, no keys, no execution, no promised returns.">
+  <style>
+    :root { color-scheme: light dark; --ink: #17202a; --muted: #5b6875; --line: #dfe5eb; --accent: #1f5f8b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: #fff; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+    header { border-bottom: 1px solid var(--line); padding: 22px 0; }
+    header .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: baseline; justify-content: space-between; }
+    .brand { font-weight: 700; letter-spacing: -0.01em; }
+    nav a { margin-left: 18px; }
+    a { color: var(--accent); }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 16px; }
+    h2 { font-size: 1.45rem; margin: 0 0 12px; }
+    h3 { font-size: 1.05rem; margin: 20px 0 6px; }
+    p { margin: 0 0 14px; }
+    .hero { padding: 56px 0 44px; }
+    .lede { font-size: 1.12rem; color: var(--muted); max-width: 720px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 18px; }
+    .btn { display: inline-block; padding: 12px 18px; border: 1px solid var(--accent); border-radius: 6px; text-decoration: none; font-weight: 600; }
+    .btn.primary { background: var(--accent); color: #fff; }
+    .btn.secondary { color: var(--accent); }
+    .note { color: var(--muted); font-size: 0.94rem; }
+    section { padding: 34px 0; border-top: 1px solid var(--line); }
+    .price { font-weight: 700; }
+    ul { padding-left: 22px; margin: 8px 0 14px; }
+    li { margin-bottom: 6px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+    .card { border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
+    .card h3 { margin-top: 0; }
+    .steps { counter-reset: step; list-style: none; padding: 0; }
+    .steps li { counter-increment: step; padding-left: 34px; position: relative; }
+    .steps li::before { content: counter(step); position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; text-align: center; line-height: 24px; font-size: 0.85rem; font-weight: 700; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 0.92rem; }
+    code { background: #f2f5f7; padding: 1px 5px; border-radius: 3px; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="brand">Pre-registered validation / supervised agents</span>
+    <nav aria-label="Sections">
+      <a href="#audit">Validation audit</a>
+      <a href="#cockpit">Agent cockpit</a>
+      <a href="#evidence">Evidence</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <h1>Pay for the verdict before you pay for the strategy.</h1>
+    <p class="lede">Two pre-registered research programs were run to a fixed gate. Both failed, and both negative results are published in full. The same discipline is now a paid audit service and a reusable multi-agent cockpit.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/Natural14u/crypto-research-kit/issues/new?template=validation-audit.yml">Start a validation audit</a>
+      <a class="btn secondary" href="https://github.com/Natural14u/crypto-research-kit/issues/new?template=cockpit-setup.yml">Request the cockpit</a>
+    </div>
+    <p class="note">No trade signals. No exchange keys. No order execution. No promised returns. This is research validation, not investment advice.</p>
+  </div>
+
+  <section id="audit">
+    <div class="wrap">
+      <h2>1. Pre-registered strategy validation <span class="price">— $750</span></h2>
+      <p class="note">First three engagements: $500 each. One strategy per engagement.</p>
+      <p>The rules are fixed in a dated document before any measurement. Every criterion is then scored mechanically, and the report is rendered from a machine-readable artifact rather than typed by hand.</p>
+      <ul>
+        <li>A dated pre-registration: venue, symbols, windows, position model, cost model and all twelve criteria.</li>
+        <li>Data verification against committed manifests, schemas and checksums; gaps reported, never silently filled.</li>
+        <li>A sealed test slice that stays unread unless a separate decision authorises it.</li>
+        <li>Purged walk-forward, bootstrap, stress scans and cost tiers at 43 / 60 / 80 bps.</li>
+        <li>A decision memo: PASS, FAIL, or <strong>stop</strong> — with the exact failed criteria and measured shortfalls.</li>
+      </ul>
+      <p><a href="https://github.com/Natural14u/crypto-research-kit/blob/master/docs/validation-service.md">Full scope, deliverables and intake checklist</a></p>
+    </div>
+  </section>
+
+  <section id="cockpit">
+    <div class="wrap">
+      <h2>2. Orca + Hermes agent cockpit <span class="price">— $299 template / $499 setup / $699 bundle</span></h2>
+      <p>A documentation-and-template package for supervised, file-scoped agent work: two or more agents collaborating under a coordinator, with the owner consulted only at explicit gates.</p>
+      <ul>
+        <li>Blank Run, worker, gate and notification contracts that agents actually follow.</li>
+        <li>Explicit file ownership per worker, so parallel agents cannot overwrite each other.</li>
+        <li>Owner-gated decisions: nothing is priced, published or committed without affirmation.</li>
+        <li>Hermes notifications at gates and escalations, with placeholder targets only — no personal IDs.</li>
+        <li>An autostart root-cause note and a read-only verifier for the deployed environment.</li>
+      </ul>
+      <p><a href="https://github.com/Natural14u/crypto-research-kit/blob/master/docs/agent-cockpit/README.md">Product overview</a> · <a href="https://github.com/Natural14u/crypto-research-kit/blob/master/docs/agent-cockpit/setup-guide.md">Setup guide</a></p>
+    </div>
+  </section>
+
+  <section id="evidence">
+    <div class="wrap">
+      <h2>Why the negative results are the point</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Two closed programs</h3>
+          <p>Directional and carry strategies both ended at a failed pre-registered gate. The case studies show the measurements, not a success story.</p>
+        </div>
+        <div class="card">
+          <h3>148 tests, one command</h3>
+          <p><code>bash scripts/check.sh</code> runs the full suite, verifies both data stores, re-runs the feasibility model deterministically and checks every Markdown link.</p>
+        </div>
+        <div class="card">
+          <h3>Reports from JSON</h3>
+          <p>Any value that was not computed reads <em>not computed</em> and fails its criterion. No hand-typed numbers, no contradictory narrative.</p>
+        </div>
+      </div>
+      <p style="margin-top:18px">
+        <a href="https://github.com/Natural14u/crypto-research-kit/blob/master/docs/publication/01-directional-negative-result.md">Directional case study: GATE-3 FAIL</a> ·
+        <a href="https://github.com/Natural14u/crypto-research-kit/blob/master/docs/publication/02-carry-negative-result.md">Carry case study: GATE-3′ FAIL</a>
+      </p>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>How an engagement starts</h2>
+      <ol class="steps">
+        <li>Open the relevant intake issue using the buttons above. Do not include keys, credentials or live account data.</li>
+        <li>We reply with scope, terms and payment instructions, then agree the pre-registration before measurement begins.</li>
+        <li>You receive a rendered report and an explicit decision — including <strong>stop</strong> if nothing clears the gate.</li>
+      </ol>
+      <p class="note">Cockpit engagements follow the same path: intake issue, agreed scope, then template delivery and a supervised setup session.</p>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap">
+      <h2>Boundaries</h2>
+      <ul>
+        <li>No trading signals, forecasts or guaranteed returns.</li>
+        <li>No exchange credentials, testnet probes, order execution, engine or bot code.</li>
+        <li>Trading R&amp;D is closed under <a href="https://github.com/Natural14u/crypto-research-kit/blob/master/docs/decisions/ADR-003-close-trading-rnd.md">ADR-003</a>; a new program would need a new dated pre-registration.</li>
+        <li>No raw Parquet is published. <a href="https://github.com/Natural14u/crypto-research-kit/blob/master/DATA.md">DATA.md</a> records that Bybit redistribution terms must be checked before any data is shared.</li>
+        <li>Our published numbers are historical measurements under stated cost models, not predictions.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="https://github.com/Natural14u/crypto-research-kit">Source repository and full research record</a>. Research validation only — not investment advice.</p>
+  </div>
+</footer>
+</body>
+</html>

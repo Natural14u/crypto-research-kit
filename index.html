@@ -33,6 +33,9 @@
     .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
     .card { border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
     .card h3 { margin-top: 0; }
+    .addr { word-break: break-all; }
+    button.copy { font: inherit; font-size: 0.85rem; padding: 4px 9px; margin-left: 6px; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: var(--accent); cursor: pointer; }
+    .warn { border-left: 4px solid #b26b00; background: rgba(178,107,0,0.08); padding: 12px 14px; margin: 14px 0; }
     .steps { counter-reset: step; list-style: none; padding: 0; }
     .steps li { counter-increment: step; padding-left: 34px; position: relative; }
     .steps li::before { content: counter(step); position: absolute; left: 0; top: 2px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; text-align: center; line-height: 24px; font-size: 0.85rem; font-weight: 700; }
@@ -47,6 +50,7 @@
     <nav aria-label="Sections">
       <a href="#audit">Validation audit</a>
       <a href="#cockpit">Agent cockpit</a>
+      <a href="#payment">Pay</a>
       <a href="#evidence">Evidence</a>
     </nav>
   </div>
@@ -61,6 +65,7 @@
       <a class="btn secondary" href="https://github.com/Natural14u/crypto-research-kit/issues/new?template=cockpit-setup.yml">Request the cockpit</a>
     </div>
     <p class="note">No trade signals. No exchange keys. No order execution. No promised returns. This is research validation, not investment advice.</p>
+    <p class="note">Pay by direct stablecoin transfer: USDC on Solana and Arbitrum One, USDT on Solana. <a href="#payment">Payment details</a>.</p>
   </div>
 
   <section id="audit">
@@ -94,6 +99,35 @@
     </div>
   </section>
 
+  <section id="payment">
+    <div class="wrap">
+      <h2>Payment: direct stablecoin transfer</h2>
+      <p>No checkout account and no card processor. The agreed invoice amount in USD is paid in one of the accepted stablecoins below. Reconciliation is manual, in the intake issue.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>Solana — USDC and USDT</h3>
+          <p>Receiving address:<br><code class="addr" id="sol-addr">HURvQP1nCs93eGZn9JvsUch7M2wjMKL6GkyXvkr7JrXp</code><button type="button" class="copy" data-copy="#sol-addr">Copy address</button></p>
+          <p class="note">USDC mint: <code class="addr">EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code><br>USDT mint: <code class="addr">Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB</code></p>
+        </div>
+        <div class="card">
+          <h3>Arbitrum One — USDC only</h3>
+          <p>Receiving address:<br><code class="addr" id="arb-addr">0x5e9f148B16014E831D3DbFCEC7b7EAF36f8C0A33</code><button type="button" class="copy" data-copy="#arb-addr">Copy address</button></p>
+          <p class="note">Native USDC contract: <code class="addr">0xaf88d065e77c8cC2239327C5EDb3A432268e5831</code></p>
+        </div>
+      </div>
+      <div class="warn">
+        <strong>Send only the listed asset on the listed network.</strong> USDT / USD₮0 on Arbitrum, bridged USDC.e and every other token or network are not accepted. A transfer to the wrong asset, network or address cannot be recovered or refunded. We will never ask for a seed phrase or private key.
+      </div>
+      <h3>How payment is confirmed</h3>
+      <ol>
+        <li>Open the relevant intake issue and get the scope and invoice amount confirmed by reply.</li>
+        <li>Send the agreed amount, then comment on that issue with the network, token, amount, sending address and transaction hash or signature.</li>
+        <li>We verify the transfer on-chain and reply. Work starts after scope and payment are confirmed.</li>
+      </ol>
+      <p><a href="https://github.com/Natural14u/crypto-research-kit/blob/master/docs/payments.md">Full payment details, token checks and boundaries</a></p>
+    </div>
+  </section>
+
   <section id="evidence">
     <div class="wrap">
       <h2>Why the negative results are the point</h2>
@@ -122,8 +156,8 @@
     <div class="wrap">
       <h2>How an engagement starts</h2>
       <ol class="steps">
-        <li>Open the relevant intake issue using the buttons above. Do not include keys, credentials or live account data.</li>
-        <li>We reply with scope, terms and payment instructions, then agree the pre-registration before measurement begins.</li>
+        <li>Open the relevant intake issue using the buttons above. Do not include keys, credentials, seed phrases or live account data.</li>
+        <li>We reply with scope, terms and the invoice amount. Pay with an <a href="#payment">accepted stablecoin</a>, then add the network, token, amount, sending address and transaction hash to the issue.</li>
         <li>You receive a rendered report and an explicit decision — including <strong>stop</strong> if nothing clears the gate.</li>
       </ol>
       <p class="note">Cockpit engagements follow the same path: intake issue, agreed scope, then template delivery and a supervised setup session.</p>
@@ -149,5 +183,29 @@
     <p><a href="https://github.com/Natural14u/crypto-research-kit">Source repository and full research record</a>. Research validation only — not investment advice.</p>
   </div>
 </footer>
+<script>
+document.querySelectorAll('button.copy').forEach(function (button) {
+  button.addEventListener('click', function () {
+    var target = document.querySelector(button.getAttribute('data-copy'));
+    if (!target) return;
+    var value = target.textContent.trim();
+    var original = button.textContent;
+    var done = function () {
+      button.textContent = 'Copied';
+      setTimeout(function () { button.textContent = original; }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(done).catch(function () { button.textContent = 'Copy failed'; });
+    } else {
+      var field = document.createElement('textarea');
+      field.value = value;
+      document.body.appendChild(field);
+      field.select();
+      try { document.execCommand('copy'); done(); } catch (error) { button.textContent = 'Select manually'; }
+      document.body.removeChild(field);
+    }
+  });
+});
+</script>
 </body>
 </html>

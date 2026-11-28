@@ -9,7 +9,10 @@ body:
 
         - No keys, credentials or personal identifiers in this issue.
         - Notification targets are placeholders until you choose your own platform conversation.
-        - Scope and payment instructions are confirmed by reply before work starts.
+        - Scope, price and the invoice amount are confirmed by reply before work starts.
+        - Payment is a direct stablecoin transfer. Accepted assets and addresses:
+          https://github.com/Natural14u/crypto-research-kit/blob/master/docs/payments.md
+        - Never include a seed phrase, private key or exchange credentials.
   - type: dropdown
     id: package
     attributes:
@@ -41,6 +44,49 @@ body:
       description: Has the IDE app been opening automatically after a reboot? If not, describe the symptom.
     validations:
       required: false
+  - type: dropdown
+    id: payment_network
+    attributes:
+      label: Payment network (if already paid)
+      description: Select "Not paid yet" to receive the invoice first.
+      options:
+        - Not paid yet
+        - Solana
+        - Arbitrum One
+    validations:
+      required: true
+  - type: dropdown
+    id: payment_token
+    attributes:
+      label: Payment token (if already paid)
+      options:
+        - Not paid yet
+        - USDC
+        - USDT
+    validations:
+      required: true
+  - type: input
+    id: payment_amount
+    attributes:
+      label: Amount sent
+      description: Token amount, not USD. Leave blank if not paid yet.
+      placeholder: "Example: 299 USDC"
+    validations:
+      required: false
+  - type: input
+    id: payer_address
+    attributes:
+      label: Sending address
+      description: Wallet address you sent from. Never paste a seed phrase or private key.
+    validations:
+      required: false
+  - type: input
+    id: tx_hash
+    attributes:
+      label: Transaction hash / signature
+      description: Needed for manual reconciliation. Leave blank if not paid yet.
+    validations:
+      required: false
   - type: checkboxes
     id: agreements
     attributes:
@@ -49,4 +95,6 @@ body:
         - label: I understand the cockpit does not trade, place orders, or promise returns or model savings.
           required: true
         - label: I will keep credentials and personal chat IDs out of the repository.
+          required: true
+        - label: I will send only an accepted token on its matching network, and never a seed phrase or private key.
           required: true

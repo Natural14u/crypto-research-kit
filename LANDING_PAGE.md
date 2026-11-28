@@ -6,9 +6,11 @@
 - Orca + Hermes agent cockpit — $299 template, $499 setup session, $699 bundle.
 
 Both calls to action open GitHub issue forms defined in
-[`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/). Those forms are the current intake path
-because no payment provider is configured yet. When a checkout link exists, replace the two `href`
-values in `index.html` while keeping the issue forms as a fallback.
+[`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/). Those forms are the current intake path.
+Payment is a direct stablecoin transfer with manual reconciliation; see
+[`docs/payments.md`](docs/payments.md) for accepted assets, addresses and safety rules. There is no
+checkout provider, so the issue forms also collect network, token, amount, sending address and
+transaction hash.
 
 ## Publish with GitHub Pages
 
@@ -29,6 +31,14 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000/`. This reads files only; it makes no network calls to exchanges
 and needs no credentials.
+
+## Payments
+
+- Accepted: USDC and USDT on Solana; native USDC on Arbitrum One.
+- Not accepted: USDT / USD₮0 on Arbitrum, bridged USDC.e, and any other token or network.
+- Addresses appear in `index.html` and [`docs/payments.md`](docs/payments.md). Verify the exact
+  string in both files before any publishing or edit; a wrong character means lost funds.
+- Never put a seed phrase, private key or exchange credential in this repository.
 
 ## Boundaries
 

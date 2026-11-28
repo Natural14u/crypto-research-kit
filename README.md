@@ -19,6 +19,8 @@ Read this page before touching anything.
 - **Public landing page** — [`index.html`](index.html), served from the repository root via GitHub
   Pages. See [`LANDING_PAGE.md`](LANDING_PAGE.md) for publish and preview instructions. Intake uses
   the issue templates in `.github/ISSUE_TEMPLATE/`.
+- **Payment** — direct stablecoin transfers, reconciled manually through the intake issues. Accepted
+  assets and addresses are in [`docs/payments.md`](docs/payments.md).
 
 No Parquet is published; Bybit redistribution terms must be checked before any data is shared.
 

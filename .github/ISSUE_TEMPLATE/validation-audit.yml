@@ -10,7 +10,10 @@ body:
         - Price: **$750** per single-strategy audit; **$500** for each of the first three engagements.
         - Do **not** include exchange keys, credentials, live account data, or order access.
         - A negative result, including a **stop** decision, is a complete deliverable.
-        - Scope and payment instructions are confirmed by reply before any measurement starts.
+        - Scope, price and the invoice amount are confirmed by reply before any measurement starts.
+        - Payment is a direct stablecoin transfer. Accepted assets and addresses:
+          https://github.com/Natural14u/crypto-research-kit/blob/master/docs/payments.md
+        - Never include a seed phrase, private key or exchange credentials.
   - type: textarea
     id: strategy
     attributes:
@@ -41,6 +44,49 @@ body:
       description: The question the pre-registration should answer.
     validations:
       required: true
+  - type: dropdown
+    id: payment_network
+    attributes:
+      label: Payment network (if already paid)
+      description: Select "Not paid yet" to receive the invoice first.
+      options:
+        - Not paid yet
+        - Solana
+        - Arbitrum One
+    validations:
+      required: true
+  - type: dropdown
+    id: payment_token
+    attributes:
+      label: Payment token (if already paid)
+      options:
+        - Not paid yet
+        - USDC
+        - USDT
+    validations:
+      required: true
+  - type: input
+    id: payment_amount
+    attributes:
+      label: Amount sent
+      description: Token amount, not USD. Leave blank if not paid yet.
+      placeholder: "Example: 500 USDC"
+    validations:
+      required: false
+  - type: input
+    id: payer_address
+    attributes:
+      label: Sending address
+      description: Wallet address you sent from. Never paste a seed phrase or private key.
+    validations:
+      required: false
+  - type: input
+    id: tx_hash
+    attributes:
+      label: Transaction hash / signature
+      description: Needed for manual reconciliation. Leave blank if not paid yet.
+    validations:
+      required: false
   - type: checkboxes
     id: agreements
     attributes:
@@ -53,4 +99,6 @@ body:
         - label: I accept that a negative result, including stop, is a valid deliverable.
           required: true
         - label: I understand this is research validation, not a trade signal or a promise of returns.
+          required: true
+        - label: I will send only an accepted token on its matching network, and never a seed phrase or private key.
           required: true

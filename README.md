@@ -16,8 +16,9 @@ Read this page before touching anything.
   [`docs/validation-service.md`](docs/validation-service.md).
 - **Orca + Hermes agent cockpit template** — $299 template, $499 setup session, $699 bundle:
   [`docs/agent-cockpit/README.md`](docs/agent-cockpit/README.md).
-- **Public landing page** — [`site/index.html`](site/index.html), served from the `/site` folder via
-  GitHub Pages. Intake uses the issue templates in `.github/ISSUE_TEMPLATE/`.
+- **Public landing page** — [`index.html`](index.html), served from the repository root via GitHub
+  Pages. See [`LANDING_PAGE.md`](LANDING_PAGE.md) for publish and preview instructions. Intake uses
+  the issue templates in `.github/ISSUE_TEMPLATE/`.
 
 No Parquet is published; Bybit redistribution terms must be checked before any data is shared.
 

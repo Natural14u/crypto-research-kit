@@ -5,6 +5,16 @@
 **Commits:** `989b29a` — single root commit, 2026-11-13 (118 files, 48,716 insertions). No remote
 configured; nothing pushed. Standing directive still applies: no push without explicit approval.
 
+> **Dated amendment (2026-11-28).** The `Updated` date, the `Commits` line above, and the
+> "retained as a research base at commit `989b29a`" row below are decision-time facts. Current
+> state: the repository is public at `https://github.com/Natural14u/crypto-research-kit`, is
+> published through GitHub Pages, and has later product/payment commits. "No remote configured;
+> nothing pushed" is stale; the standing rule of no push without explicit approval remains in
+> force. The PROJECT CLOSED decision and every "State at closure" fact remain in force: trading R&D
+> is stopped, engine/D2/D3 stay undispatched, no keys/testnet/orders exist, and the sealed slice is
+> unread. The sections below are preserved as the 2026-11-13 historical record; this note is the
+> current-state correction.
+
 ---
 
 ## PROJECT CLOSED — trading R&D stopped (owner decision, 2026-11-13)

@@ -6,6 +6,14 @@
 GATE-3′ `gate_b6b3c2e81cfe` → `stop-per-preregistration`.
 **Record:** commit `989b29a` (118 files, 48,716 insertions).
 
+> **Dated amendment (2026-11-28).** The status, decision, and "Stays true" consequences above
+> remain in force. This `Record` line and §6's "left at commit `989b29a`", clean working tree, and
+> "no remote exists" statements describe the repository at decision time, not its current state.
+> The project now has a public remote at `https://github.com/Natural14u/crypto-research-kit`,
+> GitHub Pages publishing, and later product/payment commits made with explicit approval. None of
+> that reopens trading R&D or authorises engine, exchange, or strategy work. The sections below are
+> preserved as the 2026-11-13 record; this note is the current-state correction.
+
 ---
 
 ## 1. Context

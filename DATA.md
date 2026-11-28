@@ -1,8 +1,8 @@
 # DATA.md — local data dictionary
 
 These are the three local Bybit stores used by the research record. They are **source data for
-audits, not a distributable dataset**. Before any Parquet is published or redistributed, Bybit's
-redistribution terms must be checked by the owner; this document does not authorise publication.
+audits, not a distributable dataset**. Bybit's redistribution terms were checked on 2026-11-28;
+the conclusion is recorded in the dated review below. This document does not authorise publication.
 Raw Parquet is not copied into documentation, reports or templates.
 
 Manifests and schemas are the authority: [`data/history/manifest.json`](data/history/manifest.json),
@@ -82,9 +82,27 @@ Authoritative splits ([`README.md`](README.md),
 
 ## Publication warning
 
-Bybit redistribution terms must be checked before any Parquet from these stores is published or
-shared. Keep Parquet gitignored, ship manifests and checksums rather than raw files, and do not copy
-raw Parquet into reports, templates or the validation-service deliverables. The measured results
-that use these stores are published as negative results:
+Bybit redistribution terms were checked on 2026-11-28; until written Bybit consent is obtained, no
+Parquet from these stores may be published or shared. Keep Parquet gitignored, ship manifests and
+checksums rather than raw files, and do not copy raw Parquet into reports, templates or the
+validation-service deliverables. The measured results that use these stores are published as
+negative results:
 [`docs/publication/01-directional-negative-result.md`](docs/publication/01-directional-negative-result.md)
 and [`docs/publication/02-carry-negative-result.md`](docs/publication/02-carry-negative-result.md).
+
+## Redistribution review (2026-11-28)
+
+A read-only check of Bybit's official terms was completed on 2026-11-28:
+
+- [Bybit API Terms & Conditions](https://www.bybit.com/common-static/compliance/legal/BYBIT/df1923006718fbba8ba70d7d762b9866.pdf)
+  — §5.1 grants a limited, non-exclusive, non-sublicensable licence with no rights over content IP;
+  §6.7 prohibits repackaging or reselling API/Service Data; §6.9 prohibits commercial exploitation
+  of the APIs.
+- [Bybit General Terms & Conditions](https://www.bybit.com/common-static/compliance/legal/BYBIT/865a7c292f3e8f9ef497ea2b75e119bf.pdf)
+  — §7.1(b) provides that Material is for the user only and is not to be further distributed
+  without written consent.
+
+**Conclusion:** Parquet from these stores stays private. No Parquet publication, dataset sale or
+redistribution is authorised without written Bybit consent; only manifests, schemas and checksums
+are shared. The published case studies contain sourced aggregates and no raw Parquet. This is a
+read-only operational summary, not legal advice.
